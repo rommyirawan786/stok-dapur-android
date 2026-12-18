@@ -226,13 +226,38 @@ button{cursor:pointer}
 .sheet-info span{color:var(--muted)}
 
 /* Mobile Fixed Bottom Tab Bar (Material 3 Expressive capsule indicator, <= 15% height cap) */
-.botnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--border);box-shadow:0 -4px 20px rgba(24,32,27,.05);display:grid;grid-template-columns:repeat(3,1fr);padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
-.botnav button{min-height:50px;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:11.5px;font-weight:600;padding:2px 4px;border-radius:12px;transition:color .16s var(--ease)}
-.botnav .bot-ico{width:54px;height:30px;border-radius:15px;display:grid;place-items:center;transition:background .18s var(--ease),color .18s var(--ease),transform .15s var(--ease)}
+.botnav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--border);box-shadow:0 -4px 20px rgba(24,32,27,.05);display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+.botnav button{min-height:50px;min-width:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--muted);font-size:11px;font-weight:600;padding:2px 2px;border-radius:12px;transition:color .16s var(--ease)}
+.botnav .bot-ico{width:48px;height:28px;border-radius:14px;display:grid;place-items:center;transition:background .18s var(--ease),color .18s var(--ease),transform .15s var(--ease)}
 .botnav button.on{color:var(--accent-dark)}
 .botnav button.on .bot-ico{background:var(--accent-soft);color:var(--accent)}
 .botnav button:active .bot-ico{transform:scale(.94)}
 .botnav svg{width:20px;height:20px}
+
+/* Recipe Suggestions View */
+.urgent-acts{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.prio-list{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.prio-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:7px 12px;border-radius:11px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;font-weight:600;transition:background .16s var(--ease),border-color .16s var(--ease),color .16s var(--ease);max-width:100%}
+.prio-btn .prio-rem{font-family:var(--font-mono);font-size:11.5px;color:var(--soon)}
+.prio-btn.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-dark)}
+.prio-btn.on .prio-rem{color:var(--accent-dark)}
+.recipe-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;margin-top:18px}
+.recipe-grid>*{min-width:0}
+.recipe-card{width:100%;min-width:0;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;box-shadow:var(--shadow);cursor:pointer;transition:transform .18s var(--ease),box-shadow .18s var(--ease),border-color .18s var(--ease)}
+.recipe-card:hover{transform:translateY(-2px);border-color:#cbd3c4;box-shadow:0 10px 26px rgba(24,32,27,.08)}
+.recipe-card:active{transform:scale(.99)}
+.recipe-title{font-family:var(--font-display);font-size:20px;font-weight:700;line-height:1.2;margin:0 0 6px;color:var(--text)}
+.recipe-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.recipe-sum{font-size:14px;color:var(--text);line-height:1.5;margin:0}
+.recipe-prio{font-size:13px;color:var(--accent-dark);font-weight:600;padding-top:10px;border-top:1px solid #f0f2ec;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.recipe-link{font-size:13px;font-weight:700;color:var(--accent);white-space:nowrap;flex-shrink:0}
+.recipe-sec{margin-bottom:14px}
+.recipe-sec h3{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px}
+.recipe-ul,.recipe-ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text);line-height:1.5}
+.skel-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.skel-line{height:14px;border-radius:8px;background:var(--surface-muted);animation:pulseBg 1.4s ease-in-out infinite}
+@keyframes pulseBg{0%,100%{opacity:.55}50%{opacity:1}}
+.seg-ctrl.seg-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
 
 @keyframes sheetUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 
@@ -246,10 +271,12 @@ button{cursor:pointer}
   .kpi-big{font-size:28px}
   .ring-wrap,.ring-wrap svg{width:58px;height:58px}
   .item-card{padding:14px;border-radius:16px;gap:10px}
+  .urgent-strip{flex-wrap:wrap}
 }
 
 @media (min-width:640px){
   .row-stack{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .seg-ctrl.seg-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
 
 @media (min-width:768px){
@@ -267,6 +294,7 @@ button{cursor:pointer}
   .search-box{max-width:360px}
   .toolbar .seg-scroll{width:auto}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .recipe-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
   .split-2{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:20px}
   .panel{padding:22px;border-radius:22px}
   #sh{align-items:center;padding:20px}
@@ -275,6 +303,7 @@ button{cursor:pointer}
 }
 @media (min-width:1060px){
   .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .recipe-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
@@ -518,6 +547,7 @@ const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotificatio
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let tab='stok',flt='all',q='',F=null,ed=null;
+let R={selIds:null,pref:'Semua',list:[]};
 
 const save=()=>{try{localStorage.setItem('stokdapur',JSON.stringify(S))}catch(e){}resched()};
 const findP=n=>DB.find(p=>p.n.toLowerCase()===String(n).trim().toLowerCase());
@@ -531,14 +561,15 @@ const hrs=h=>h>=24?(h/24)+' hari':h+' jam';
 
 const ICONS={
   stok:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.5 11a2 2 0 0 1-2 1.7H8.5a2 2 0 0 1-2-1.7L5 8Z"/><path d="M9 8V5a3 3 0 0 1 6 0v3"/></svg>`,
+  resep:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10h12v6a5 5 0 0 1-5 5h-2a5 5 0 0 1-5-5v-6Z"/><path d="M4 10h16"/><path d="M9 6V4M12 6V3M15 6V4"/></svg>`,
   tambah:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>`,
   atur:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>`
 };
 
 function nav(){
-  const tabs=[['stok','Stok Dapur'],['tambah',ed?'Ubah Barang':'Tambah Barang'],['atur','Pengaturan']];
+  const tabs=[['stok','Stok Dapur'],['resep','Saran Resep'],['tambah',ed?'Ubah Barang':'Tambah Barang'],['atur','Pengaturan']];
   $('topnav').innerHTML=tabs.map(([t,l])=>`<button type="button" class="${tab===t?'on':''}" onclick="go('${t}')">${l}</button>`).join('');
-  const mob=[['stok','Stok'],['tambah','Tambah'],['atur','Atur']];
+  const mob=[['stok','Stok'],['resep','Resep'],['tambah','Tambah'],['atur','Atur']];
   $('botnav').innerHTML=mob.map(([t,l])=>`<button type="button" class="${tab===t?'on':''}" onclick="go('${t}')"><span class="bot-ico">${ICONS[t]}</span><span>${l}</span></button>`).join('');
   const ms=$('mobstat');
   if(ms)ms.textContent=S.items.length?`${S.items.length} bahan`:'';
@@ -556,8 +587,8 @@ function go(t){
 function draw(){
   const ms=$('mobstat');
   if(ms)ms.textContent=S.items.length?`${S.items.length} bahan`:'';
-  $('app').innerHTML=tab==='stok'?stokH():tab==='tambah'?formH():aturH();
-  if(tab==='stok')list();
+  $('app').innerHTML=tab==='stok'?stokH():tab==='resep'?resepH():tab==='tambah'?formH():aturH();
+  if(tab==='stok')renderList();
   if(tab==='tambah')upd();
 }
 
@@ -625,8 +656,8 @@ function stokH(){
       <span class="search-ico" aria-hidden="true">
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       </span>
-      <input id="sq" type="search" placeholder="Cari bahan di dapur..." value="${esc(q)}" oninput="q=this.value;list();updClr()">
-      <button type="button" id="qclr" class="search-clr" style="display:${q?'grid':'none'}" aria-label="Hapus pencarian" onclick="q='';$('sq').value='';list();updClr()">
+      <input id="sq" type="search" placeholder="Cari bahan di dapur..." value="${esc(q)}" oninput="q=this.value;renderList();updClr()">
+      <button type="button" id="qclr" class="search-clr" style="display:${q?'grid':'none'}" aria-label="Hapus pencarian" onclick="q='';$('sq').value='';renderList();updClr()">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
@@ -642,7 +673,7 @@ function stokH(){
     </div>
   </section>
 
-  ${flt!=='soon'&&urgentParts.length?`<div class="urgent-strip"><span>Perlu perhatian: <strong>${urgentParts.join(', ')}</strong></span><button type="button" class="urgent-btn" onclick="flt='soon';draw()">Lihat Segera</button></div>`:''}
+  ${flt!=='soon'&&urgentParts.length?`<div class="urgent-strip"><span>Perlu perhatian: <strong>${urgentParts.join(', ')}</strong></span><div class="urgent-acts"><button type="button" class="urgent-btn" onclick="flt='soon';draw()">Lihat</button><button type="button" class="urgent-btn" onclick="go('resep')">Saran Resep</button></div></div>`:''}
 
   <div id="lst"></div>`;
 }
@@ -652,7 +683,7 @@ function updClr(){
   if(b)b.style.display=q?'grid':'none';
 }
 
-function list(){
+function renderList(){
   const n=Date.now();
   const a=S.items
     .filter(i=>(flt==='all'||(flt==='soon'?i.exp-n<=3*864e5:i.loc==+flt))&&i.n.toLowerCase().includes(q.toLowerCase()))
@@ -961,6 +992,345 @@ function aturH(){
   </div>`;
 }
 
+const RECIPES=[
+  {title:'Sayur Bening Bayam & Tomat',style:'Berkuah',prepMinutes:15,servings:'2-3 porsi',difficulty:'Mudah',keys:['bayam','tomat','jagung','wortel','daun kemangi'],summary:'Kuah bening segar yang cepat matang dan cocok untuk menyelamatkan bayam sebelum layu.',otherIngredients:['3 siung bawang merah, iris tipis','2 ruas temu kunci atau kencur, memarkan','700 ml air','1/2 sdt garam & 1/2 sdt gula pasir'],steps:['Didihkan air bersama irisan bawang merah dan temu kunci hingga harum.','Masukkan wortel atau jagung manis jika ada, masak hingga setengah empuk.','Masukkan bayam dan potongan tomat, bumbui garam dan gula.','Masak 1-2 menit saja sampai bayam layu segar, lalu matikan api agar tidak overcooked.'],wasteSavingTip:'Sayur bayam sebaiknya habis dalam 1 kali makan dan tidak dipanaskan berulang kali.'},
+  {title:'Tumis Kangkung Terasi Bawang Putih',style:'Tumis / Goreng',prepMinutes:12,servings:'2 porsi',difficulty:'Mudah',keys:['kangkung','terasi','cabai','tomat','udang'],summary:'Tumisan cepat beraroma sedap untuk mengolah kangkung segar dalam 10 menit.',otherIngredients:['3 siung bawang putih & 4 bawang merah, iris','3 buah cabai merah/rawit','1/2 sdt terasi bakar (opsional)','1 sdm saus tiram & 1/2 sdt gula'],steps:['Panaskan 2 sdm minyak dengan api besar, tumis bawang merah, bawang putih, cabai, dan terasi sampai harum.','Masukkan kangkung yang sudah dicuci bersih dan ditiriskan.','Tambahkan saus tiram, sedikit garam, dan gula pasir, aduk cepat 2 menit.','Angkat segera selagi batang masih renyah dan warnanya hijau cerah.'],wasteSavingTip:'Pisahkan batang bawah yang keras agar matang merata tanpa membuat daun lembek.'},
+  {title:'Capcay Tumis Sayur Rumahan',style:'Tumis / Goreng',prepMinutes:20,servings:'3 porsi',difficulty:'Mudah',keys:['sawi','pakcoy','kol','brokoli','kembang kol','wortel','buncis','jamur','ayam','bakso','udang','telur'],summary:'Satu wajan serbaguna untuk menghabiskan bermacam sisa sayuran dan lauk sekaligus.',otherIngredients:['3 siung bawang putih, cincang','1/2 buah bawang bombay (opsional)','1 sdm saus tiram & 1 sdm kecap asin','100 ml air + 1/2 sdt maizena larutkan'],steps:['Tumis bawang putih dan bawang bombay hingga harum, lalu masukkan potongan lauk (ayam/bakso/udang) jika ada.','Masukkan sayuran keras lebih dulu seperti wortel, brokoli, atau kembang kol dengan sedikit air.','Tambahkan sayuran daun (sawi, pakcoy, kol) serta saus tiram, garam, dan lada.','Tuang larutan maizena, aduk hingga kuah mengental ringan dan angkat.'],wasteSavingTip:'Sangat efektif untuk menggabungkan beberapa sayuran yang tersisa setengah bagian.'},
+  {title:'Tempe Orek Kecap Pedas Manis',style:'Tumis / Goreng',prepMinutes:18,servings:'3 porsi',difficulty:'Mudah',keys:['tempe','kecap','cabai','bawang','kacang panjang','buncis'],summary:'Lauk tahan simpan favorit keluarga yang pas untuk mengolah tempe sebelum berjamur.',otherIngredients:['4 siung bawang merah & 3 bawang putih, iris','3 buah cabai merah/rawit','2 sdm kecap manis & 1 lembar daun salam','1/2 sdt ketumbar bubuk, garam, dan sedikit air'],steps:['Potong dadu atau korek api tempe, lalu goreng setengah kering atau panggang sebentar di teflon.','Tumis bawang merah, bawang putih, cabai, dan daun salam hingga harum.','Masukkan tempe, tuang kecap manis dan 3 sdm air, bumbui garam serta lada.','Aduk hingga bumbu meresap dan mengkaramel, lalu angkat.'],wasteSavingTip:'Orek tempe kering bisa bertahan 2-3 hari di kulkas dalam wadah tertutup rapat.'},
+  {title:'Tahu & Tempe Goreng Tepung Renyah',style:'Tumis / Goreng',prepMinutes:15,servings:'3 porsi',difficulty:'Mudah',keys:['tahu','tempe','tepung','daun bawang'],summary:'Camilan sekaligus lauk gurih yang cepat menghabiskan tahu putih dan tempe.',otherIngredients:['4 sdm tepung terigu + 1 sdm tepung beras','1 batang daun bawang, iris halus','2 siung bawang putih & 1/2 sdt ketumbar, haluskan','100 ml air & garam secukupnya'],steps:['Campur tepung terigu, tepung beras, bumbu halus, garam, daun bawang, dan air hingga menjadi adonan sedang.','Iris tipis tahu atau tempe agar cepat matang dan garing.','Celupkan ke adonan tepung, lalu goreng di minyak panas hingga kuning keemasan.','Tiriskan dan sajikan hangat bersama cabai rawit atau sambal kecap.'],wasteSavingTip:'Jika tahu putih berair, peras atau keringkan dulu dengan tisu dapur agar tepung menempel rata.'},
+  {title:'Sup Ayam Wortel Kentang Hangat',style:'Berkuah',prepMinutes:25,servings:'3-4 porsi',difficulty:'Mudah',keys:['ayam','wortel','kentang','kol','buncis','daun bawang','seledri'],summary:'Sup hangat bergizi untuk mengolah potongan ayam dan sayuran akar di kulkas.',otherIngredients:['3 siung bawang putih, memarkan','1 liter air','1/2 sdt lada bubuk, garam, dan kaldu secukupnya','Bawang goreng untuk taburan'],steps:['Rebus potongan ayam dengan api kecil 10 menit sambil buang buihnya agar kaldu bening.','Masukkan bawang putih, wortel, dan kentang; masak hingga setengah empuk.','Tambahkan buncis atau kol, bumbui garam, lada, dan kaldu bubuk.','Taburi irisan daun bawang dan seledri sesaat sebelum diangkat.'],wasteSavingTip:'Simpan sisa kuah sup di kulkas maksimal 2-3 hari dalam wadah tertutup.'},
+  {title:'Ayam Kecap Bawang Bombay',style:'Tumis / Goreng',prepMinutes:25,servings:'3 porsi',difficulty:'Mudah',keys:['ayam','kecap','bawang bombay','tomat','cabai'],summary:'Olahan ayam manis gurih yang mudah dibuat hanya dengan bumbu kecap dasar.',otherIngredients:['3 siung bawang putih, geprek & cincang','1/2 buah bawang bombay, iris','3 sdm kecap manis & 1 sdm saus tiram','150 ml air, lada, dan perasan jeruk nipis'],steps:['Lumuri potongan ayam dengan garam dan jeruk nipis, lalu goreng atau tumis sampai berubah warna kecokelatan.','Tumis bawang putih dan bawang bombay hingga layu harum.','Masukkan ayam, kecap manis, saus tiram, lada, dan air; masak hingga kuah menyusut mengental.','Tambahkan potongan tomat atau cabai sesaat sebelum diangkat.'],wasteSavingTip:'Potong ayam ukuran kecil sebelum disimpan di kulkas agar lebih cepat matang saat dimasak.'},
+  {title:'Orak-Arik Telur Sayuran Cepat',style:'Cepat <= 20 mnt',prepMinutes:10,servings:'1-2 porsi',difficulty:'Mudah',keys:['telur','kol','wortel','tauge','sawi','pakcoy','daun bawang','sosis','bakso'],summary:'Menu sarapan atau makan malam kilat kurang dari 10 menit dari telur dan sisa sayur.',otherIngredients:['2 siung bawang putih, cincang','1/2 sdt lada & garam secukupnya','1 sdm minyak goreng atau margarin'],steps:['Kocok lepas telur dengan sejumput garam dan lada.','Tumis bawang putih hingga harum, lalu masukkan irisan wortel, kol, atau sosis; aduk 2 menit.','Sisihkan sayur ke pinggir wajan, tuang telur dan buat orak-arik setengah matang.','Campur rata dengan sayuran, tambahkan daun bawang, dan sajikan dengan nasi hangat.'],wasteSavingTip:'Cocok sekali untuk menghabiskan segenggam sisa kol, tauge, atau wortel.'},
+  {title:'Telur Dadar Padang Tebal & Daun Bawang',style:'Tumis / Goreng',prepMinutes:15,servings:'2-3 porsi',difficulty:'Mudah',keys:['telur','daun bawang','seledri','cabai','bawang merah','tepung'],summary:'Telur dadar gurih berisi irisan daun bawang dan cabai yang mengenyangkan.',otherIngredients:['1 sdm tepung beras atau terigu (agar tebal)','4 butir bawang merah & 2 cabai merah, cincang','1/2 sdt garam & 1/4 sdt lada'],steps:['Kocok telur bersama tepung yang sudah dilarutkan dengan 2 sdm air agar tidak menggumpal.','Masukkan irisan daun bawang, bawang merah, cabai, garam, dan lada.','Tuang ke wajan anti lengket dengan minyak panas, masak dengan api kecil sambil ditutup sebentar.','Balik perlahan hingga kedua sisi kecokelatan matang merata.'],wasteSavingTip:'Tambahkan parutan wortel atau sisa ayam suwir untuk menambah serat dan protein.'},
+  {title:'Nasi Goreng Kampung Hemat Bahan',style:'Tumis / Goreng',prepMinutes:12,servings:'2 porsi',difficulty:'Mudah',keys:['nasi','telur','ayam','sosis','bakso','sawi','kol','kecap','terasi'],summary:'Cara terbaik mengolah nasi putih sisa kemarin plus lauk atau sayur yang hampir habis.',otherIngredients:['3 siung bawang merah & 2 bawang putih, cincang','1-2 sdm kecap manis & 1 sdm saus sambal/tomat','Garam, lada, dan kaldu bubuk secukupnya'],steps:['Tumis bawang merah, bawang putih, dan cabai hingga wangi, lalu masukkan telur dan buat orak-arik.','Masukkan lauk (sosis, bakso, atau ayam suwir) dan sayuran yang ada, aduk 1 menit.','Tambahkan nasi dingin, besarkan api sedikit, lalu tuang kecap manis, garam, dan lada.','Aduk rata sampai nasi beraroma smoky dan tidak menggumpal.'],wasteSavingTip:'Nasi yang sudah bermalam di kulkas justru paling pas untuk nasi goreng karena teksturnya pera.'},
+  {title:'Tumis Tahu Tauge Kucai / Daun Bawang',style:'Cepat <= 20 mnt',prepMinutes:12,servings:'2 porsi',difficulty:'Mudah',keys:['tahu','tauge','daun bawang','cabai','bawang'],summary:'Menu ekonomis rendah kalori yang menjaga tauge tetap renyah sebelum berubah warna.',otherIngredients:['3 siung bawang putih & 3 bawang merah, iris','1 sdm saus tiram & 1/2 sdt minyak wijen (opsional)','50 ml air, garam, dan gula secukupnya'],steps:['Potong dadu tahu putih, goreng hingga berkulit tipis agar tidak hancur saat ditumis.','Tumis bawang putih, bawang merah, dan cabai hingga layu harum.','Masukkan tahu, saus tiram, garam, dan sedikit air, aduk rata.','Masukkan tauge dan daun bawang paling akhir, aduk cepat 1 menit lalu angkat.'],wasteSavingTip:'Tauge sangat cepat layu dan berair; olah segera dalam 1-2 hari setelah dibeli.'},
+  {title:'Ikan Goreng Sambal Kecap Tomat',style:'Tumis / Goreng',prepMinutes:20,servings:'2-3 porsi',difficulty:'Mudah',keys:['ikan','lele','nila','gurame','tongkol','bandeng','pindang','tomat','cabai','kecap','jeruk nipis'],summary:'Lauk ikan renyah dengan siraman sambal kecap tomat segar tanpa perlu ulekan.',otherIngredients:['2 siung bawang putih & 1 ruas kunyit, haluskan','4 sdm kecap manis & 5 butir bawang merah, iris','1 buah tomat & 4 cabai rawit, potong kecil','1/2 buah jeruk nipis & garam'],steps:['Lumuri ikan dengan perasan jeruk nipis, bawang putih, kunyit, dan garam selama 10 menit.','Goreng ikan di minyak panas hingga matang keemasan, tiriskan.','Campur kecap manis, irisan bawang merah, tomat, cabai rawit, dan sedikit perasan jeruk nipis.','Sajikan ikan goreng hangat dengan cocolan atau siraman sambal kecap segar.'],wasteSavingTip:'Ikan segar sebaiknya segera dibersihkan isi perutnya sebelum disimpan agar tidak cepat bau.'},
+  {title:'Udang / Cumi Tumis Saus Tiram',style:'Cepat <= 20 mnt',prepMinutes:15,servings:'2 porsi',difficulty:'Mudah',keys:['udang','cumi','seafood','bawang bombay','cabai','paprika'],summary:'Sajian seafood kilat yang dimasak singkat agar teksturnya tetap kenyal dan manis.',otherIngredients:['3 siung bawang putih, cincang','1/2 bawang bombay, iris','2 sdm saus tiram, 1 sdm kecap manis, 1 sdm saus sambal','1/2 buah jeruk nipis'],steps:['Cuci bersih udang/cumi, lumuri air jeruk nipis 5 menit lalu bilas.','Tumis bawang putih, bawang bombay, dan cabai hingga harum.','Masukkan udang atau cumi, besarkan api, lalu tuang saus tiram, kecap manis, dan lada.','Masak cepat 2-3 menit saja sampai berubah warna dan bumbu membalut rata.'],wasteSavingTip:'Jangan memasak cumi atau udang terlalu lama agar dagingnya tidak menjadi alot.'},
+  {title:'Sambal Goreng Kentang & Ati / Telur',style:'Tumis / Goreng',prepMinutes:25,servings:'3-4 porsi',difficulty:'Sedang',keys:['kentang','hati','ampela','telur','santan','cabai','tomat'],summary:'Lauk berbumbu gurih pedas yang awet disimpan beberapa hari untuk pendamping nasi.',otherIngredients:['5 buah cabai merah, 4 bawang merah, 3 bawang putih, haluskan','2 lembar daun salam & 1 batang serai','100 ml santan atau air','Garam dan gula merah secukupnya'],steps:['Potong dadu kentang lalu goreng hingga matang keemasan, sisihkan.','Tumis bumbu halus bersama daun salam dan serai hingga benar-benar matang dan harum.','Masukkan hati/ampela rebus atau telur puyuh/rebus, tuang santan/air, garam, dan gula.','Setelah kuah menyusut, masukkan kentang goreng dan aduk rata sebentar.'],wasteSavingTip:'Kentang yang mulai bertunas kecil bisa dikupas tebal bagian tunasnya dan langsung dimasak habis.'},
+  {title:'Sayur Lodeh Labu Siam & Kacang Panjang',style:'Berkuah',prepMinutes:25,servings:'4 porsi',difficulty:'Mudah',keys:['labu siam','kacang panjang','terong','tempe','tahu','santan','jagung'],summary:'Sayur kuah santan gurih yang menampung labu siam, terong, kacang panjang, dan tempe sekaligus.',otherIngredients:['4 bawang merah, 3 bawang putih, 2 kemiri, haluskan','2 lembar daun salam & 2 cm lengkuas','500 ml air + 200 ml santan','Garam dan gula secukupnya'],steps:['Didihkan air bersama bumbu halus, daun salam, dan lengkuas hingga wangi.','Masukkan potongan labu siam, jagung, atau tempe terlebih dahulu sampai setengah empuk.','Tambahkan kacang panjang dan terong, lalu tuang santan sambil sesekali diaduk agar tidak pecah.','Bumbui garam dan gula, masak hingga sayuran empuk dan angkat.'],wasteSavingTip:'Santan segar cepat asam; jika masih tersisa, segera rebus atau bekukan dalam cetakan es.'},
+  {title:'Terong Balado Praktis',style:'Tumis / Goreng',prepMinutes:18,servings:'2-3 porsi',difficulty:'Mudah',keys:['terong','cabai','tomat','bawang'],summary:'Menu rumahan pedas gurih yang pas untuk mengolah terong sebelum kulitnya keriput.',otherIngredients:['6 cabai merah, 4 bawang merah, 2 bawang putih, 1 tomat, haluskan kasar','1/2 sdt terasi (opsional)','Garam dan gula pasir secukupnya'],steps:['Belah memanjang dan potong terong, lalu goreng atau panggang di teflon dengan sedikit minyak sampai layu.','Tumis bumbu balado halus dengan minyak secukupnya sampai matang dan tidak langu.','Bumbui garam serta sedikit gula, aduk rata.','Masukkan terong, aduk perlahan agar terong tidak hancur, lalu sajikan.'],wasteSavingTip:'Rendam irisan terong di air garam sebentar sebelum dimasak supaya warnanya tidak menghitam.'},
+  {title:'Daging Sapi Lada Hitam Tumis Cepat',style:'Tumis / Goreng',prepMinutes:20,servings:'2-3 porsi',difficulty:'Mudah',keys:['daging sapi','daging kambing','daging giling','bawang bombay','paprika','cabai'],summary:'Tumisan daging empuk beraroma lada hitam dan bawang bombay untuk daging potong tipis.',otherIngredients:['1 sdm lada hitam tumbuk kasar','3 siung bawang putih, cincang & 1/2 bawang bombay, iris','2 sdm saus tiram, 2 sdm kecap manis, 1 sdt maizena'],steps:['Iris tipis daging melawan arah serat agar empuk, lalu marinasi dengan kecap dan saus tiram 10 menit.','Tumis bawang putih hingga harum, masukkan daging dan masak dengan api besar sampai berubah warna.','Tambahkan bawang bombay, cabai, lada hitam, dan 50 ml air.','Tuang sedikit larutan maizena, aduk hingga saus mengilap dan angkat.'],wasteSavingTip:'Daging segar yang baru turun dari freezer lebih mudah diiris tipis saat masih setengah beku.'},
+  {title:'Tumis Sosis & Bakso Asam Manis',style:'Cepat <= 20 mnt',prepMinutes:12,servings:'2 porsi',difficulty:'Mudah',keys:['sosis','bakso','tomat','bawang bombay','jagung','wortel'],summary:'Menu praktis favorit anak-anak dan keluarga dari sosis atau bakso di kulkas.',otherIngredients:['2 siung bawang putih, cincang & 1/2 bawang bombay, iris','3 sdm saus tomat & 1 sdm saus sambal/tiram','100 ml air & sedikit gula garam'],steps:['Kerat-kerat sosis atau belah bakso agar bumbu meresap dan mekar cantik saat dimasak.','Tumis bawang putih dan bawang bombay hingga harum.','Masukkan sosis, bakso, dan irisan tomat; aduk 2 menit.','Tuang saus tomat, saus sambal, sedikit air, garam, dan gula hingga kuah mengental.'],wasteSavingTip:'Sosis kemasan yang sudah dibuka sebaiknya dipindahkan ke wadah kedap udara dan dihabiskan dalam 4-5 hari.'},
+  {title:'Roti Bakar Panggang Telur & Keju (French Toast)',style:'Cepat <= 20 mnt',prepMinutes:10,servings:'2 porsi',difficulty:'Mudah',keys:['roti','telur','susu','keju','mentega','margarin','selai','pisang'],summary:'Sarapan hangat gurih atau manis yang menyelamatkan roti tawar sebelum berjamur.',otherIngredients:['1 sdm mentega atau margarin','Sejumput kayu manis bubuk atau garam','Madu, selai, atau keju parut untuk topping'],steps:['Kocok telur bersama sedikit susu cair (atau air) dan sejumput garam/gula.','Celupkan kedua sisi roti tawar sebentar agar meresap tanpa hancur.','Panaskan mentega di teflon dengan api kecil, panggang roti hingga keemasan di kedua sisi.','Sajikan dengan keju, irisan pisang, atau olesan selai favorit.'],wasteSavingTip:'Sisa roti tawar juga bisa dibekukan di freezer dalam kantong rapat dan dipanggang langsung saat butuh.'},
+  {title:'Smoothie Pisang Susu Dingin',style:'Cepat <= 20 mnt',prepMinutes:5,servings:'1-2 gelas',difficulty:'Mudah',keys:['pisang','stroberi','mangga','alpukat','susu','yoghurt','madu'],summary:'Minuman lembut bernutrisi untuk mengolah buah matang manis yang kulitnya mulai berbintik.',otherIngredients:['200 ml susu UHT/segar atau yoghurt','1 sdt madu (opsional)','Es batu secukupnya'],steps:['Kupas buah matang (pisang berbintik justru paling manis alami) dan potong kecil.','Masukkan buah, susu atau yoghurt, dan es batu ke blender.','Haluskan 30-45 detik hingga teksturnya lembut dan kental.','Tuang ke gelas dan nikmati segera selagi dingin.'],wasteSavingTip:'Potong pisang yang terlalu matang lalu bekukan di freezer sebagai bahan smoothie siap pakai.'},
+  {title:'Salad / Es Buah Segar Jeruk Nipis & Madu',style:'Cepat <= 20 mnt',prepMinutes:10,servings:'2-3 porsi',difficulty:'Mudah',keys:['apel','pir','melon','semangka','pepaya','mangga','anggur','buah naga','kiwi','stroberi','jeruk','nanas','yoghurt','madu'],summary:'Cara segar menghabiskan aneka potongan buah di kulkas menjadi hidangan penutup sehat.',otherIngredients:['1 sdm madu atau sirup','1/2 buah perasan jeruk nipis / lemon','Yoghurt atau es batu (opsional)'],steps:['Cuci bersih dan potong dadu semua buah segar yang tersedia.','Campurkan dalam mangkuk saji, lalu beri perasan jeruk nipis agar warna buah tidak cepat cokelat.','Tambahkan madu atau yoghurt sesuai selera, aduk perlahan.','Sajikan dingin langsung dari kulkas.'],wasteSavingTip:'Buah yang sudah dikupas dan dipotong sebaiknya dikonsumsi dalam 1-2 hari agar nutrisinya terjaga.'},
+  {title:'Sup Tahu Sutra & Jamur / Sayur Bening',style:'Berkuah',prepMinutes:15,servings:'2-3 porsi',difficulty:'Mudah',keys:['tahu','jamur','daun bawang','wortel','sawi','pakcoy'],summary:'Kuah bening ringan dan lembut yang cocok disantap hangat kapan saja.',otherIngredients:['2 siung bawang putih, cincang & tumis sebentar','1 cm jahe memar (opsional)','700 ml air, 1 sdt minyak wijen, garam, dan lada'],steps:['Tumis bawang putih dan jahe di panci hingga harum, lalu tuang air dan didihkan.','Masukkan irisan wortel atau jamur, masak 4 menit.','Masukkan potongan dadu tahu putih perlahan agar tidak hancur, tambahkan garam dan lada.','Matikan api, taburi daun bawang, dan beri beberapa tetes minyak wijen.'],wasteSavingTip:'Rendam sisa tahu putih dalam air matang bersih di kulkas dan ganti airnya tiap hari.'},
+  {title:'Tumis Buncis / Kacang Panjang Telur Asin atau Bawang',style:'Tumis / Goreng',prepMinutes:15,servings:'2 porsi',difficulty:'Mudah',keys:['buncis','kacang panjang','bawang','cabai','wortel'],summary:'Sayuran renyah berbumbu sederhana yang cepat habis dan cocok jadi pendamping segala lauk.',otherIngredients:['3 siung bawang putih & 3 bawang merah, iris','2 buah cabai merah, iris serong','1 sdm saus tiram & sedikit air'],steps:['Siangi buncis atau kacang panjang, potong sepanjang 3-4 cm.','Tumis bawang putih, bawang merah, dan cabai sampai wangi.','Masukkan buncis/kacang panjang, tambahkan 3 sdm air dan saus tiram.','Aduk rata dengan api sedang-besar 3-4 menit hingga matang namun tetap renyah.'],wasteSavingTip:'Jangan mencuci buncis sebelum disimpan di kulkas karena kelembapan mempercepat busuk.'},
+  {title:'Perkedel Kentang Gurih',style:'Tumis / Goreng',prepMinutes:25,servings:'3 porsi',difficulty:'Sedang',keys:['kentang','telur','daun bawang','seledri','daging giling','kornet'],summary:'Olahan kentang klasik yang mengenyangkan, cocok untuk kentang yang sudah disimpan lama.',otherIngredients:['2 butir bawang merah & 2 bawang putih, goreng sebentar lalu haluskan','1 butir telur (kuning untuk adonan, putih untuk celupan)','1/2 sdt pala/lada bubuk & garam'],steps:['Kupas dan potong kentang, lalu goreng atau kukus hingga empuk; haluskan selagi hangat.','Campur kentang halus dengan bawang goreng halus, daun bawang, seledri, lada, garam, dan kuning telur.','Bentuk bulat pipih, celupkan ke putih telur kocok.','Goreng dalam minyak panas hingga kecokelatan di kedua sisi.'],wasteSavingTip:'Menggoreng kentang sebelum dihaluskan membuat adonan perkedel lebih pulen dan tidak mudah pecah.'},
+  {title:'Nugget & Kentang Goreng Tumis Mentega Bawang',style:'Cepat <= 20 mnt',prepMinutes:15,servings:'2 porsi',difficulty:'Mudah',keys:['nugget','kentang goreng','sosis beku','dimsum','mentega','margarin','kecap'],summary:'Naik level dari sekadar goreng biasa menjadi lauk tumis mentega yang harum.',otherIngredients:['1 sdm mentega atau margarin','2 siung bawang putih, cincang','1 sdm kecap manis & 1 sdm saus tiram'],steps:['Goreng atau air-fry nugget/kentang hingga matang renyah.','Lelehkan mentega di wajan, tumis bawang putih hingga wangi.','Masukkan kecap manis dan saus tiram, aduk cepat hingga berbusa.','Masukkan nugget/gorengan, aduk sebentar agar bumbu terbalut rata, lalu sajikan hangat.'],wasteSavingTip:'Pastikan kemasan makanan beku selalu ditutup klip rapat agar tidak terkena freezer burn.'},
+  {title:'Sarden / Tuna Kaleng Tumis Pedas Kemangi',style:'Cepat <= 20 mnt',prepMinutes:10,servings:'2 porsi',difficulty:'Mudah',keys:['sarden','tuna','kornet','kaleng','cabai','tomat','daun kemangi','bawang'],summary:'Memasak ulang ikan kaleng dengan bumbu segar agar rasanya lebih nikmat dan aromatik.',otherIngredients:['4 bawang merah, 2 bawang putih, & 4 cabai rawit, iris','1 buah tomat, potong kecil','1 genggam daun kemangi (opsional)'],steps:['Tumis irisan bawang merah, bawang putih, cabai, dan tomat hingga harum dan layu.','Tuang ikan kaleng beserta sausnya, tambahkan 3 sdm air dan aduk perlahan agar ikan tidak hancur.','Masak 3-4 menit sampai mendidih dan saus mengental.','Masukkan daun kemangi sesaat sebelum api dimatikan.'],wasteSavingTip:'Jika isi kaleng tidak langsung habis, segera pindahkan sisanya ke wadah kaca/plastik bertutup di kulkas.'}
+];
+
+function matchKeyword(itemName,key){
+  const n=itemName.toLowerCase();
+  const k=key.toLowerCase();
+  return n.includes(k)||k.includes(n.split(' ')[0]);
+}
+
+function makeDynamicRecipe(items,pref){
+  const lead=items[0];
+  const names=items.map(i=>i.n);
+  const cat=lead.c;
+  const isSoup=pref==='Berkuah';
+  const isFast=pref==='Cepat <= 20 mnt';
+  if(cat==='BH'){
+    return {
+      title:`Olahan Segar ${lead.n}`,
+      style:'Cepat <= 20 mnt',
+      prepMinutes:10,
+      servings:'2 porsi',
+      difficulty:'Mudah',
+      summary:`Hidangan segar praktis untuk segera menghabiskan ${names.join(' dan ')} sebelum terlalu matang.`,
+      priorityIngredientsUsed:names,
+      otherIngredients:['1 sdm madu atau gula secukupnya','1/2 buah jeruk nipis / lemon','Air matang dingin atau yoghurt (opsional)'],
+      steps:[
+        `Cuci bersih ${names.join(', ')}, kupas bagian yang perlu dan potong dadu rapi.`,
+        'Beri sedikit perasan jeruk nipis agar kesegaran dan warnanya tetap cerah.',
+        'Sajikan langsung sebagai salad buah dingin atau haluskan dengan air/susu menjadi jus segar.'
+      ],
+      wasteSavingTip:`Buah ${lead.n} yang kulitnya mulai lunak tetap enak diolah menjadi smoothie atau es buah dingin.`
+    };
+  }
+  if(cat==='MJ'){
+    return {
+      title:`Tumis Hangat Ulang ${lead.n}`,
+      style:'Cepat <= 20 mnt',
+      prepMinutes:10,
+      servings:'1-2 porsi',
+      difficulty:'Mudah',
+      summary:`Menghangatkan kembali ${names.join(' dan ')} dengan tambahan aroma bawang agar terasa seperti masakan baru.`,
+      priorityIngredientsUsed:names,
+      otherIngredients:['2 siung bawang merah & 1 bawang putih, iris','1 sdm minyak goreng','Sedikit air atau kecap manis sesuai selera'],
+      steps:[
+        'Periksa aroma, warna, dan tekstur makanan terlebih dahulu untuk memastikan masih layak konsumsi.',
+        'Tumis sebentar irisan bawang merah dan bawang putih hingga harum.',
+        `Masukkan ${names.join(' dan ')}, panaskan hingga benar-benar panas merata (minimal 3-5 menit).`,
+        'Sajikan hangat dan usahakan langsung habis dalam satu kali makan.'
+      ],
+      wasteSavingTip:'Makanan matang sebaiknya hanya dipanaskan ulang satu kali agar kualitas dan keamanannya terjaga.'
+    };
+  }
+  if(isSoup||cat==='SY'){
+    return {
+      title:isSoup?`Sayur Kuah Segar ${lead.n}`:`Tumis Bawang Putih ${lead.n}`,
+      style:isSoup?'Berkuah':'Tumis / Goreng',
+      prepMinutes:isFast?12:15,
+      servings:'2-3 porsi',
+      difficulty:'Mudah',
+      summary:`Masakan rumahan simpel untuk mengolah ${names.join(' dan ')} dengan bumbu dasar dapur.`,
+      priorityIngredientsUsed:names,
+      otherIngredients:['3 siung bawang putih & 3 bawang merah, iris','1 sdm saus tiram atau kaldu bubuk','Garam, lada, dan air secukupnya'],
+      steps:[
+        `Bersihkan dan potong ${names.join(', ')} dengan ukuran seragam agar matang bersamaan.`,
+        'Tumis bawang merah dan bawang putih hingga wangi.',
+        isSoup?`Tuang 600 ml air hingga mendidih, lalu masukkan ${names.join(', ')} dan bumbui garam serta lada.`:`Masukkan ${names.join(', ')}, tambahkan saus tiram dan 2 sdm air, aduk cepat 3-4 menit.`,
+        'Koreksi rasa dan sajikan selagi hangat.'
+      ],
+      wasteSavingTip:`Simpan potongan sisa ${lead.n} di wadah berlapis tisu kering agar kelembapan berlebih terserap.`
+    };
+  }
+  return {
+    title:`Oseng Kecap Praktis ${lead.n}`,
+    style:'Tumis / Goreng',
+    prepMinutes:isFast?15:20,
+    servings:'2-3 porsi',
+    difficulty:'Mudah',
+    summary:`Olahan tumis kecap gurih manis untuk memanfaatkan ${names.join(' dan ')} secara cepat.`,
+    priorityIngredientsUsed:names,
+    otherIngredients:['3 siung bawang merah & 2 bawang putih, iris','2 buah cabai merah/rawit (opsional)','2 sdm kecap manis, 1 sdm saus tiram, dan lada'],
+    steps:[
+      `Siapkan dan potong ${names.join(', ')} sesuai selera.`,
+      'Tumis bawang merah, bawang putih, dan cabai hingga harum.',
+      `Masukkan ${names.join(', ')}, tuang kecap manis, saus tiram, lada, dan sedikit air.`,
+      'Masak hingga matang meresap dan bumbu menyusut ringan.'
+    ],
+    wasteSavingTip:`Mengolah ${lead.n} menjadi masakan berbumbu kecap membantu menjaga cita rasa tetap enak meski mendekati batas simpan.`
+  };
+}
+
+function buildLocalRecipes(priorityItems,otherItems,pref){
+  const n=Date.now();
+  const scored=RECIPES.map((rec,idx)=>{
+    const matchedPrio=priorityItems.filter(it=>rec.keys.some(k=>matchKeyword(it.n,k)));
+    if(!matchedPrio.length)return null;
+    const matchedOther=otherItems.filter(it=>rec.keys.some(k=>matchKeyword(it.n,k)));
+    const urgency=matchedPrio.reduce((acc,it)=>{
+      const hrsLeft=Math.max(1,(it.exp-n)/36e5);
+      return acc+Math.min(50,Math.round(120/hrsLeft));
+    },0);
+    let prefBonus=0;
+    if(pref==='Cepat <= 20 mnt')prefBonus=rec.prepMinutes<=20?70:-25;
+    else if(pref==='Berkuah')prefBonus=rec.style==='Berkuah'?70:-20;
+    else if(pref==='Tumis / Goreng')prefBonus=rec.style==='Tumis / Goreng'?70:-20;
+
+    return {
+      score:matchedPrio.length*100+urgency+matchedOther.length*15+prefBonus-idx*0.01,
+      recipe:{
+        ...rec,
+        priorityIngredientsUsed:[...matchedPrio,...matchedOther].slice(0,5).map(i=>i.n)
+      }
+    };
+  }).filter(Boolean).sort((a,b)=>b.score-a.score);
+
+  const out=scored.slice(0,3).map(x=>x.recipe);
+  const usedNames=new Set(out.flatMap(r=>r.priorityIngredientsUsed));
+  const uncovered=priorityItems.filter(it=>!usedNames.has(it.n));
+
+  if(uncovered.length&&out.length<3){
+    out.push(makeDynamicRecipe(uncovered.slice(0,3),pref));
+  }
+  if(out.length<3&&priorityItems.length){
+    const fallback1=makeDynamicRecipe(priorityItems.slice(0,2),pref);
+    if(!out.some(r=>r.title===fallback1.title))out.push(fallback1);
+  }
+  if(out.length<3&&priorityItems.length>1){
+    const fallback2=makeDynamicRecipe([priorityItems[1],priorityItems[0]],pref==='Berkuah'?'Tumis / Goreng':'Berkuah');
+    if(!out.some(r=>r.title===fallback2.title))out.push(fallback2);
+  }
+  return out.slice(0,4);
+}
+
+function getRecipeCandidates(){
+  const n=Date.now();
+  return S.items.filter(i=>i.exp>n).sort((a,b)=>a.exp-b.exp);
+}
+
+function getSelectedPriority(candidates){
+  const validIds=new Set(candidates.map(c=>c.id));
+  if(!Array.isArray(R.selIds)){
+    R.selIds=candidates.slice(0,4).map(c=>c.id);
+  }else{
+    R.selIds=R.selIds.filter(id=>validIds.has(id));
+    if(!R.selIds.length&&candidates.length)R.selIds=candidates.slice(0,4).map(c=>c.id);
+  }
+  return new Set(R.selIds);
+}
+
+function toggleRecipeIng(id){
+  const candidates=getRecipeCandidates();
+  const sel=getSelectedPriority(candidates);
+  if(sel.has(id)){
+    if(sel.size===1)return msg('Pilih minimal satu bahan prioritas untuk dibuatkan resep.');
+    sel.delete(id);
+  }else{
+    sel.add(id);
+  }
+  R.selIds=[...sel];
+  draw();
+}
+
+function setRecipePref(p){
+  R.pref=p;
+  draw();
+}
+
+function resepH(){
+  const n=Date.now();
+  const expiredCount=S.items.filter(i=>i.exp<=n).length;
+  const candidates=getRecipeCandidates();
+
+  if(!candidates.length){
+    R.list=[];
+    return `
+    <div class="page-head">
+      <h1>Saran Resep Masakan</h1>
+      <p>Rekomendasi masakan rumahan langsung dari stok Anda yang paling mendekati kedaluwarsa.</p>
+    </div>
+    <div class="empty-card">
+      <div class="empty-ico">${ICONS.resep}</div>
+      <h2>${expiredCount?'Semua bahan sudah lewat perkiraan simpan':'Belum ada stok untuk dimasak'}</h2>
+      <p>${expiredCount?'Periksa bahan yang sudah lewat batas di daftar stok, atau tambahkan belanjaan baru untuk mendapatkan saran resep.':'Catat bahan makanan Anda terlebih dahulu agar saran resep otomatis muncul di sini.'}</p>
+      <div class="empty-btns">
+        <button type="button" class="btn" style="width:auto" onclick="go('tambah')">Tambah Stok Baru</button>
+        ${expiredCount?`<button type="button" class="btn sec" style="width:auto" onclick="go('stok')">Periksa Stok</button>`:''}
+      </div>
+    </div>`;
+  }
+
+  const sel=getSelectedPriority(candidates);
+  const priorityItems=candidates.filter(i=>sel.has(i.id));
+  const otherItems=candidates.filter(i=>!sel.has(i.id));
+  R.list=buildLocalRecipes(priorityItems,otherItems,R.pref);
+  const prefs=['Semua','Cepat <= 20 mnt','Berkuah','Tumis / Goreng'];
+
+  return `
+  <div class="page-head">
+    <h1>Saran Resep Masakan</h1>
+    <p>Rekomendasi langsung tanpa koneksi AI, diurutkan dari bahan yang paling cepat rusak.</p>
+  </div>
+
+  <section class="panel">
+    <h2 class="panel-title">Bahan Prioritas (Paling Cepat Rusak)</h2>
+    <p class="panel-sub">Ketuk bahan untuk memilih atau mengganti fokus masakan hari ini. Resep langsung menyesuaikan.</p>
+    ${expiredCount?`<div class="hint-box warn" style="margin-bottom:12px">${expiredCount} bahan sudah melewati perkiraan masa simpan dan tidak dimasukkan ke saran masakan.</div>`:''}
+    <div class="prio-list">
+      ${candidates.slice(0,10).map(i=>{
+        const r=i.exp-n;
+        const active=sel.has(i.id);
+        return `<button type="button" class="prio-btn ${active?'on':''}" onclick="toggleRecipeIng(${i.id})">
+          <span aria-hidden="true">${CE[i.c]||'📦'}</span>
+          <span>${esc(i.n)}</span>
+          <span class="prio-rem">${rem(r)}</span>
+        </button>`;
+      }).join('')}
+    </div>
+
+    <div class="field">
+      <label>Gaya masakan</label>
+      <div class="seg-ctrl seg-4">
+        ${prefs.map(p=>`<button type="button" class="${R.pref===p?'on':''}" onclick="setRecipePref('${p}')">${p}</button>`).join('')}
+      </div>
+    </div>
+  </section>
+
+  <div class="recipe-grid">
+    ${R.list.map((r,idx)=>{
+      const used=Array.isArray(r.priorityIngredientsUsed)?r.priorityIngredientsUsed:[];
+      return `
+      <article class="recipe-card" role="button" tabindex="0" onclick="openRecipe(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRecipe(${idx})}">
+        <div>
+          <h2 class="recipe-title">${esc(r.title)}</h2>
+          <div class="recipe-meta">
+            <span class="num">${esc(r.prepMinutes)} menit</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>${esc(r.servings)}</span>
+            <span class="dot" aria-hidden="true">·</span>
+            <span>${esc(r.difficulty)}</span>
+          </div>
+          <p class="recipe-sum">${esc(r.summary)}</p>
+        </div>
+        <div class="recipe-prio">
+          <span>Pakai: ${esc(used.join(', ')||'Bahan prioritas')}</span>
+          <span class="recipe-link">Lihat resep &rarr;</span>
+        </div>
+      </article>`;
+    }).join('')}
+  </div>`;
+}
+
+function openRecipe(idx){
+  const r=R.list[idx];
+  if(!r)return;
+  const prio=Array.isArray(r.priorityIngredientsUsed)?r.priorityIngredientsUsed:[];
+  const others=Array.isArray(r.otherIngredients)?r.otherIngredients:[];
+  const steps=Array.isArray(r.steps)?r.steps:[];
+
+  const matchingIds=S.items
+    .filter(it=>prio.some(p=>it.n.toLowerCase().includes(p.toLowerCase())||p.toLowerCase().includes(it.n.toLowerCase())))
+    .map(it=>it.id);
+
+  $('shc').innerHTML=`
+  <div style="margin-bottom:14px">
+    <h2 class="sheet-title">${esc(r.title)}</h2>
+    <div class="sheet-meta num">${esc(r.prepMinutes)} menit · ${esc(r.servings)} · ${esc(r.difficulty)}</div>
+  </div>
+  <p style="margin:0 0 14px;font-size:14px;color:var(--text)">${esc(r.summary)}</p>
+
+  <div class="recipe-sec">
+    <h3>Bahan dari Stok Anda</h3>
+    <ul class="recipe-ul">
+      ${prio.map(x=>`<li><strong>${esc(x)}</strong></li>`).join('')}
+    </ul>
+  </div>
+
+  ${others.length?`
+  <div class="recipe-sec">
+    <h3>Bahan Tambahan &amp; Bumbu</h3>
+    <ul class="recipe-ul">
+      ${others.map(x=>`<li>${esc(x)}</li>`).join('')}
+    </ul>
+  </div>`:''}
+
+  <div class="recipe-sec">
+    <h3>Langkah Memasak</h3>
+    <ol class="recipe-ol">
+      ${steps.map(s=>`<li>${esc(s)}</li>`).join('')}
+    </ol>
+  </div>
+
+  ${r.wasteSavingTip?`<div class="hint-box" style="margin-bottom:16px"><strong>Tips:</strong> ${esc(r.wasteSavingTip)}</div>`:''}
+
+  <div class="btn-stack" style="margin-top:0">
+    ${matchingIds.length?`<button type="button" class="btn" onclick="consumeRecipeItems([${matchingIds.join(',')}])">Tandai Bahan Terpakai (${matchingIds.length})</button>`:''}
+    <button type="button" class="btn sec" onclick="cl()">Tutup</button>
+  </div>`;
+  $('sh').classList.add('open');
+}
+
+function consumeRecipeItems(ids){
+  const set=new Set(ids);
+  const names=S.items.filter(i=>set.has(i.id)).map(i=>i.n);
+  if(!names.length)return cl();
+  ask(`Hapus ${names.join(', ')} dari stok karena sudah dimasak?`,()=>{
+    S.items=S.items.filter(i=>!set.has(i.id));
+    R.list=[];
+    R.selIds=null;
+    save();
+    msg('Bahan sudah ditandai terpakai dan dihapus dari daftar stok.');
+    if(tab==='resep'||tab==='stok')draw();
+  });
+}
+
 function tg(h,on){S.off=S.off.filter(x=>x!==h);if(on)S.off.push(h);S.off.sort((a,b)=>b-a);save()}
 async function perm(show){if(!LN){if(show)msg('Notifikasi lokal terjadwal aktif penuh saat dijalankan sebagai aplikasi Android APK.');return false}try{const p=await LN.requestPermissions();if(show)msg(p.display==='granted'?'Notifikasi aktif.':'Izin notifikasi ditolak. Aktifkan lewat Pengaturan HP.');return p.display==='granted'}catch(e){return false}}
 async function tes(){if(!LN)return msg('Tes notifikasi terjadwal tersedia pada aplikasi Android APK.');if(await perm()){await LN.schedule({notifications:[{id:999999,title:'Tes Stok Dapur',body:'Notifikasi berfungsi.',schedule:{at:new Date(Date.now()+5000)},channelId:'stok'}]});msg('Notifikasi tes akan muncul 5 detik lagi.')}}
@@ -972,7 +1342,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
 (async()=>{
   nav();
   draw();
-  setInterval(()=>{if(tab==='stok'&&$('lst'))list()},60000);
+  setInterval(()=>{if(tab==='stok'&&$('lst'))renderList()},60000);
   if(LN){try{await LN.createChannel({id:'stok',name:'Pengingat Stok',importance:5,visibility:1,vibration:true})}catch(e){}await perm();resched()}
 })();
 </script>

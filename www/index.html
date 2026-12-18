@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Stok Dapur</title>
+<style>
+:root{--g:#2e7d32;--gl:#e8f5e9;--bg:#f4f6f4;--t:#1b1f1b;--m:#667066;--c:#fff;--b:#dfe5df}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font:15px/1.4 system-ui,sans-serif;background:var(--bg);color:var(--t);padding-top:env(safe-area-inset-top)}
+#app{padding:14px 14px 90px;max-width:640px;margin:auto}
+h1{font-size:20px;margin:4px 0 10px;color:var(--g)}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--c);border-top:1px solid var(--b);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;padding:10px 0;font-size:12px;color:var(--m)}
+nav button b{display:block;font-size:20px}nav .on{color:var(--g);font-weight:700}
+input,select{width:100%;padding:10px;border:1px solid var(--b);border-radius:10px;font:inherit;background:#fff;color:var(--t)}
+label{display:block;font-size:13px;color:var(--m);margin:12px 0 4px}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.seg{display:flex;gap:6px}.seg button{flex:1;padding:10px 4px;border:1px solid var(--b);background:#fff;border-radius:10px;font:inherit}
+.seg .on{background:var(--g);color:#fff;border-color:var(--g)}
+.chips{display:flex;gap:6px;overflow-x:auto;margin:8px 0;padding-bottom:4px}
+.chips button{white-space:nowrap;border:1px solid var(--b);background:#fff;border-radius:99px;padding:6px 12px;font:inherit;font-size:13px}
+.chips .on{background:var(--g);color:#fff;border-color:var(--g)}
+.card{background:var(--c);border-radius:12px;padding:12px;margin:8px 0;border-left:6px solid var(--g);box-shadow:0 1px 2px #0001}
+.l1{border-color:#f9a825}.l2{border-color:#e53935}.l3{border-color:#212121;background:#fbeaea}
+.r1{display:flex;justify-content:space-between;gap:8px}.bd{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--gl);color:var(--g);white-space:nowrap;height:fit-content}
+.l1 .bd{background:#fff4d6;color:#a06a00}.l2 .bd{background:#fde4e4;color:#c62828}.l3 .bd{background:#212121;color:#fff}
+.mt{font-size:12.5px;color:var(--m);margin-top:3px}
+.btn{display:block;width:100%;padding:13px;border:0;border-radius:12px;background:var(--g);color:#fff;font:inherit;font-weight:700;margin-top:16px}
+.btn.s{background:#fff;color:var(--g);border:1px solid var(--g);margin-top:8px}.btn.d{background:#c62828}
+#acw{background:#fff;border:1px solid var(--b);border-radius:10px;margin-top:2px;max-height:220px;overflow:auto}
+#acw div{padding:10px;border-bottom:1px solid var(--b)}#acw small{color:var(--m)}
+#sh{position:fixed;inset:0;background:#0006;display:none;align-items:flex-end;z-index:9}
+#sh>div{background:#fff;width:100%;border-radius:18px 18px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:85vh;overflow:auto}
+.sum{display:flex;gap:8px}.sum div{flex:1;background:#fff;border-radius:12px;padding:10px;text-align:center;font-size:12px;color:var(--m)}.sum b{display:block;font-size:22px;color:var(--t)}
+.empty{text-align:center;color:var(--m);padding:40px 10px}
+.hint{font-size:12.5px;color:var(--m);margin-top:4px}
+.ck{display:flex;align-items:center;gap:10px;padding:8px 0}.ck input{width:20px;height:20px}
+</style></head><body><div id="app"></div><nav id="nav"></nav><div id="sh" onclick="if(event.target===this)cl()"><div id="shc"></div></div>
+<script>
+const V='1.0.0';
+const CATS={SY:'Sayuran',BH:'Buah',DG:'Daging & Unggas',IK:'Ikan & Seafood',TL:'Telur',SU:'Susu & Olahan',TT:'Tahu & Tempe',PK:'Bahan Pokok',BM:'Bumbu & Saus',RK:'Roti & Kue',MN:'Minuman',SN:'Snack',MJ:'Makanan Jadi',FZ:'Makanan Beku',KL:'Kalengan',LN:'Lainnya'};
+const LOC=['Luar kulkas','Kulkas','Freezer'],LI=['🏠','❄️','🧊'],MUL=[1,2.5,20];
+// nama|kategori|kondisi(B=basah,K=kering)|hari awet: luar|kulkas|freezer (0 = tidak disarankan; 0.25 = 6 jam)
+const DB=`Bayam|SY|B|1|4|0
+Kangkung|SY|B|1|4|0
+Sawi hijau (caisim)|SY|B|1|5|0
+Sawi putih|SY|B|3|10|0
+Pakcoy|SY|B|1|5|0
+Kol / kubis|SY|B|4|14|0
+Brokoli|SY|B|1|7|240
+Kembang kol|SY|B|2|7|240
+Wortel|SY|B|5|21|300
+Kentang|SY|B|21|14|0
+Ubi jalar|SY|B|21|14|0
+Singkong|SY|B|2|5|180
+Tomat|SY|B|5|10|0
+Timun|SY|B|3|7|0
+Terong|SY|B|3|7|0
+Buncis|SY|B|2|6|240
+Kacang panjang|SY|B|2|6|0
+Labu siam|SY|B|5|14|0
+Labu kuning|SY|B|60|14|0
+Jagung manis|SY|B|2|5|240
+Pare|SY|B|3|7|0
+Tauge|SY|B|1|3|0
+Jamur segar|SY|B|1|5|0
+Cabai merah|SY|B|4|10|180
+Cabai rawit|SY|B|3|10|180
+Bawang merah|SY|K|30|60|0
+Bawang putih|SY|K|30|60|0
+Bawang bombay|SY|K|30|60|0
+Daun bawang|SY|B|2|10|0
+Seledri|SY|B|1|10|0
+Daun kemangi|SY|B|1|4|0
+Daun singkong|SY|B|1|3|0
+Pisang|BH|B|4|7|90
+Apel|BH|B|7|28|0
+Jeruk|BH|B|7|21|0
+Mangga|BH|B|4|7|180
+Pepaya|BH|B|3|7|0
+Semangka|BH|B|5|10|0
+Melon|BH|B|4|10|0
+Anggur|BH|B|2|7|0
+Jambu biji|BH|B|3|7|0
+Nanas|BH|B|2|5|180
+Alpukat|BH|B|3|7|0
+Stroberi|BH|B|1|5|180
+Salak|BH|B|5|10|0
+Rambutan|BH|B|2|7|0
+Durian|BH|B|2|5|90
+Lemon|BH|B|7|28|0
+Jeruk nipis|BH|B|7|21|0
+Kelapa muda|BH|B|2|5|0
+Pir|BH|B|5|14|0
+Buah naga|BH|B|4|8|0
+Kiwi|BH|B|5|21|0
+Manggis|BH|B|3|10|0
+Belimbing|BH|B|4|7|0
+Daging sapi|DG|B|0.25|3|270
+Daging kambing|DG|B|0.25|3|270
+Daging ayam (potong)|DG|B|0.25|2|270
+Ayam utuh|DG|B|0.25|2|365
+Daging giling|DG|B|0.25|2|120
+Hati / ampela ayam|DG|B|0.25|2|90
+Jeroan / babat sapi|DG|B|0.25|2|90
+Iga / tulang sapi|DG|B|0.25|3|180
+Daging bebek|DG|B|0.25|2|270
+Sosis (kemasan)|DG|B|1|14|60
+Bakso mentah|DG|B|0.5|3|60
+Ikan segar (umum)|IK|B|0.25|2|180
+Ikan lele|IK|B|0.25|2|90
+Ikan nila|IK|B|0.25|2|90
+Ikan gurame|IK|B|0.25|2|90
+Ikan tongkol / tuna|IK|B|0.25|2|180
+Ikan bandeng|IK|B|0.25|2|120
+Ikan salmon|IK|B|0.25|2|180
+Udang|IK|B|0.25|2|180
+Cumi|IK|B|0.25|2|180
+Kepiting / kerang|IK|B|0.25|2|120
+Ikan pindang|IK|B|1|3|60
+Ikan asin|IK|K|30|60|180
+Teri kering|IK|K|60|90|180
+Telur ayam|TL|B|14|35|0
+Telur bebek / asin|TL|B|30|60|0
+Telur puyuh|TL|B|14|30|0
+Susu UHT (belum dibuka)|SU|B|180|180|0
+Susu segar / pasteurisasi|SU|B|0.25|5|0
+Susu bubuk (belum dibuka)|SU|K|365|365|0
+Susu kental manis (sudah dibuka)|SU|B|1|14|0
+Keju|SU|B|1|21|180
+Yoghurt|SU|B|0.25|14|0
+Mentega|SU|B|14|60|270
+Margarin|SU|B|30|90|0
+Krim / whipped cream|SU|B|0.25|7|90
+Santan segar|SU|B|0.3|3|90
+Santan kemasan (sudah dibuka)|SU|B|0.3|4|60
+Tahu putih|TT|B|1|4|60
+Tempe|TT|B|2|5|90
+Oncom|TT|B|1|3|60
+Beras|PK|K|180|0|0
+Beras ketan|PK|K|180|0|0
+Tepung terigu|PK|K|180|0|0
+Tepung beras|PK|K|180|0|0
+Tepung tapioka / sagu|PK|K|365|0|0
+Maizena|PK|K|365|0|0
+Gula pasir|PK|K|730|0|0
+Gula merah / aren|PK|K|180|0|0
+Garam|PK|K|1000|0|0
+Minyak goreng|PK|B|365|0|0
+Mie instan|PK|K|270|0|0
+Bihun / soun|PK|K|365|0|0
+Pasta / makaroni|PK|K|365|0|0
+Kacang hijau|PK|K|365|0|0
+Kacang tanah|PK|K|180|0|0
+Kacang kedelai|PK|K|365|0|0
+Kacang merah|PK|K|365|0|0
+Oatmeal / sereal|PK|K|270|0|0
+Kopi bubuk / biji|PK|K|180|0|0
+Teh celup / seduh|PK|K|365|0|0
+Cokelat bubuk|PK|K|365|0|0
+Baking powder / soda kue|PK|K|365|0|0
+Ragi|PK|K|180|365|0
+Jahe|BM|B|14|30|180
+Kunyit|BM|B|14|30|180
+Lengkuas|BM|B|14|30|180
+Kencur|BM|B|14|30|180
+Serai|BM|B|5|14|180
+Daun jeruk|BM|B|2|14|180
+Daun salam|BM|B|3|14|0
+Kelapa parut|BM|B|0.5|3|90
+Bumbu halus (blender)|BM|B|1|5|60
+Kemiri|BM|K|180|365|0
+Ketumbar / jinten bubuk|BM|K|365|0|0
+Merica / lada|BM|K|365|0|0
+Kecap manis|BM|B|180|365|0
+Saus sambal|BM|B|90|180|0
+Saus tomat|BM|B|90|180|0
+Saus tiram|BM|B|90|180|0
+Mayones|BM|B|1|60|0
+Terasi|BM|K|180|365|0
+Sambal botolan|BM|B|90|180|0
+Sambal matang|BM|B|1|7|90
+Bumbu racik instan|BM|K|365|0|0
+Kaldu bubuk|BM|K|365|0|0
+Cuka|BM|B|730|0|0
+Madu|BM|B|1000|0|0
+Asam jawa|BM|K|180|365|0
+Selai|BM|B|60|180|0
+Roti tawar|RK|K|4|7|30
+Roti manis|RK|K|2|5|30
+Kue basah (lemper, risoles)|RK|B|1|3|0
+Kue kering|RK|K|60|90|0
+Donat|RK|K|1|3|0
+Bolu / cake|RK|K|3|7|60
+Air mineral kemasan|MN|B|365|0|0
+Air galon (isi ulang, sudah dibuka)|MN|B|14|0|0
+Teh / minuman botol|MN|B|180|0|0
+Jus kemasan (sudah dibuka)|MN|B|0.25|5|0
+Jus buah segar|MN|B|0.25|2|0
+Sirup|MN|B|180|365|0
+Minuman soda|MN|B|270|0|0
+Minuman kaleng|MN|B|365|0|0
+Kopi / minuman sachet|MN|K|365|0|0
+Es teh / minuman seduh|MN|B|0.25|2|0
+Jamu / air rebusan|MN|B|0.25|2|0
+Biskuit|SN|K|120|0|0
+Wafer|SN|K|180|0|0
+Keripik|SN|K|90|0|0
+Kerupuk|SN|K|90|0|0
+Emping|SN|K|90|0|0
+Cokelat batang|SN|K|180|0|0
+Permen|SN|K|365|0|0
+Kacang kemasan|SN|K|120|0|0
+Abon|SN|K|60|90|0
+Dendeng|SN|K|30|60|180
+Nasi putih matang|MJ|B|0.25|2|30
+Nasi goreng|MJ|B|0.25|2|30
+Sayur sop / lodeh matang|MJ|B|0.5|3|60
+Gulai / kari matang|MJ|B|0.5|4|60
+Rendang|MJ|B|3|14|180
+Soto matang|MJ|B|0.5|3|60
+Ayam goreng / bakar matang|MJ|B|0.5|4|60
+Ikan goreng matang|MJ|B|0.5|3|60
+Tempe / tahu goreng|MJ|B|1|4|30
+Bubur|MJ|B|0.25|2|30
+Lontong / ketupat|MJ|B|1|3|30
+Gorengan|MJ|B|0.5|3|30
+Mi / bihun goreng matang|MJ|B|0.25|3|30
+Telur rebus / dadar|MJ|B|0.25|4|0
+Pecel / gado-gado|MJ|B|0.25|1|0
+Bakso / mie ayam matang|MJ|B|0.25|2|0
+Makanan sisa (umum)|MJ|B|0.25|3|60
+Nugget|FZ|B|0.25|7|270
+Sosis beku|FZ|B|0.25|7|180
+Dimsum / siomay beku|FZ|B|0.25|3|180
+Kentang goreng beku|FZ|B|0.25|3|270
+Sayur beku (kemasan)|FZ|B|0.25|3|270
+Seafood beku (kemasan)|FZ|B|0.25|2|180
+Es krim|FZ|B|0.1|0.1|90
+Sarden kaleng (belum dibuka)|KL|B|730|0|0
+Tuna / kornet kaleng (belum dibuka)|KL|B|730|0|0
+Buah / jamur kaleng (belum dibuka)|KL|B|365|0|0
+Susu kental manis (belum dibuka)|KL|B|365|0|0
+Isi kaleng sudah dibuka|KL|B|0.25|3|90`.trim().split('\n').map(l=>{const [n,c,k,a,b,f]=l.split('|');return{n,c,k,e:[+a,+b,+f]}});
+let S={items:[],off:[72,24,6],nid:1};
+try{Object.assign(S,JSON.parse(localStorage.getItem('stokdapur')||'{}'))}catch(e){}
+const LN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.LocalNotifications;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let tab='stok',flt='all',q='',F=null,ed=null;
+const save=()=>{try{localStorage.setItem('stokdapur',JSON.stringify(S))}catch(e){}resched()};
+const findP=n=>DB.find(p=>p.n.toLowerCase()===String(n).trim().toLowerCase());
+function est(p,loc,open,k){if(!p)return 3*MUL[loc];const e=p.e;let v=e[loc]||e[1]||e[0]||e[2];if(open)v*=(k==='K'?.25:.6);return Math.max(v,.04)}
+function rem(ms){const a=Math.abs(ms),m=Math.round(a/6e4);const t=m<60?m+' menit':a<48*36e5?Math.round(a/36e5)+' jam':Math.round(a/864e5)+' hari';return ms<0?'lewat '+t:t+' lagi'}
+const fd=ms=>new Date(ms).toLocaleString('id-ID',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+const lvl=ms=>ms<=0?3:ms<=864e5?2:ms<=3*864e5?1:0;
+const hrs=h=>h>=24?(h/24)+' hari':h+' jam';
+function nav(){$('nav').innerHTML=[['stok','📦','Stok'],['tambah','➕','Tambah'],['atur','⚙️','Pengaturan']].map(([t,i,l])=>`<button class="${tab===t?'on':''}" onclick="go('${t}')"><b>${i}</b>${l}</button>`).join('')}
+function go(t){tab=t;if(t==='tambah'&&!ed)F=newF();if(t!=='tambah')ed=null;nav();draw()}
+function draw(){$('app').innerHTML=tab==='stok'?stokH():tab==='tambah'?formH():aturH();if(tab==='stok')list();if(tab==='tambah')upd()}
+function stokH(){const n=Date.now(),b=S.items.filter(i=>i.exp<=n).length,s=S.items.filter(i=>i.exp>n&&i.exp-n<=3*864e5).length;
+return`<h1>🍎 Stok Dapur</h1><div class="sum"><div><b>${S.items.length}</b>Total</div><div><b style="color:#a06a00">${s}</b>≤ 3 hari</div><div><b style="color:#c62828">${b}</b>Busuk/lewat</div></div>
+<input id="sq" placeholder="🔍 Cari barang..." value="${esc(q)}" oninput="q=this.value;list()" style="margin-top:10px">
+<div class="chips">${[['all','Semua'],['soon','⚠️ Segera'],['0','🏠 Luar'],['1','❄️ Kulkas'],['2','🧊 Freezer']].map(([k,l])=>`<button class="${flt===k?'on':''}" onclick="flt='${k}';draw()">${l}</button>`).join('')}</div><div id="lst"></div>`}
+function list(){const n=Date.now();const a=S.items.filter(i=>(flt==='all'||(flt==='soon'?i.exp-n<=3*864e5:i.loc==+flt))&&i.n.toLowerCase().includes(q.toLowerCase())).sort((x,y)=>x.exp-y.exp);
+$('lst').innerHTML=a.length?a.map(i=>{const r=i.exp-n;return`<div class="card l${lvl(r)}" onclick="detail(${i.id})"><div class="r1"><b>${esc(i.n)}</b><span class="bd">${r<=0?'BUSUK · ':''}${rem(r)}</span></div><div class="mt">${LI[i.loc]} ${LOC[i.loc]} · ${i.k==='B'?'💧 Basah':'🌾 Kering'}${i.w?' · '+esc(i.w)+' '+i.u:''} · ${CATS[i.c]}${i.open?' · dibuka':''}</div><div class="mt">Beli ${fd(i.beli)} · Rusak ±${fd(i.exp)}</div></div>`}).join(''):`<div class="empty">${S.items.length?'Tidak ada barang yang cocok.':'Belum ada barang.<br>Tekan <b>Tambah</b> untuk mencatat stok pertama.'}</div>`}
+function newF(){return{n:'',c:'LN',w:'',u:'g',k:'B',beli:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),loc:0,open:false,estv:3,estu:'hari',man:false,p:null}}
+const seg=(arr,cur,fn)=>`<div class="seg">${arr.map(([v,l])=>`<button type="button" class="${cur===v?'on':''}" onclick="${fn}(${typeof v==='string'?`'${v}'`:v})">${l}</button>`).join('')}</div>`;
+function formH(){return`<h1>${ed?'✏️ Ubah Barang':'➕ Tambah Barang'}</h1>
+<label>Nama barang</label><input id="fn" value="${esc(F.n)}" placeholder="Ketik, mis. Ayam, Tempe, Beras..." oninput="F.n=this.value;ac()" autocomplete="off"><div id="acw"></div>
+<label>Kategori</label><select onchange="F.c=this.value">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${F.c===k?'selected':''}>${v}</option>`).join('')}</select>
+<div class="row"><div><label>Berat / jumlah</label><input type="number" inputmode="decimal" value="${esc(F.w)}" oninput="F.w=this.value" placeholder="500"></div><div><label>Satuan</label><select onchange="F.u=this.value">${['g','kg','ml','liter','pcs','butir','ikat','bungkus','porsi'].map(u=>`<option ${F.u===u?'selected':''}>${u}</option>`).join('')}</select></div></div>
+<label>Kondisi</label><div id="skw"></div>
+<label>Tanggal & jam beli</label><input type="datetime-local" value="${F.beli}" oninput="F.beli=this.value">
+<label>Disimpan di</label><div id="slw"></div>
+<label class="ck"><input type="checkbox" ${F.open?'checked':''} onchange="F.open=this.checked;F.man=false;upd()"> Kemasan sudah dibuka / makanan sudah dimasak</label>
+<label>Estimasi awet sampai rusak/busuk</label><div class="row"><input id="ev" type="number" inputmode="decimal" min="0" oninput="F.estv=this.value;F.man=true;upd(1)"><select id="eu" onchange="F.estu=this.value;F.man=true;upd(1)"><option>jam</option><option>hari</option></select></div><div class="hint" id="eh"></div>
+<button class="btn" onclick="submitF()">${ed?'Simpan perubahan':'Simpan barang'}</button>`}
+function ac(){const v=F.n.trim().toLowerCase(),b=$('acw');if(!v){b.innerHTML='';return}const m=DB.map((p,i)=>[p,i]).filter(([p])=>p.n.toLowerCase().includes(v)).slice(0,8);b.innerHTML=m.map(([p,i])=>`<div onclick="pick(${i})">${esc(p.n)} <small>· ${CATS[p.c]}</small></div>`).join('');F.p=findP(F.n);F.man=false;upd()}
+function pick(i){const p=DB[i];F.p=p;F.n=p.n;F.c=p.c;F.k=p.k;F.man=false;$('fn').value=p.n;$('acw').innerHTML='';draw2()}
+function draw2(){$('app').innerHTML=formH();upd()}
+function sk(v){F.k=v;F.man=false;upd()}function sl(v){F.loc=v;F.man=false;upd()}
+function upd(from){$('skw').innerHTML=seg([['B','💧 Basah'],['K','🌾 Kering']],F.k,'sk');$('slw').innerHTML=seg([[0,'🏠 Luar'],[1,'❄️ Kulkas'],[2,'🧊 Freezer']],F.loc,'sl');
+if(!F.man){const d=est(F.p,F.loc,F.open,F.k);if(d<1){F.estv=Math.max(1,Math.round(d*24));F.estu='jam'}else{F.estv=Math.round(d*10)/10;F.estu='hari'}}
+if(!from){$('ev').value=F.estv;$('eu').value=F.estu}
+const days=+F.estv*(F.estu==='jam'?1/24:1),w=F.p&&!F.p.e[F.loc]?'⚠️ Lokasi ini kurang disarankan untuk barang ini. ':'';
+$('eh').textContent=w+(F.p?'Perkiraan otomatis untuk "'+F.p.n+'", bisa Anda ubah. ':'Barang tidak ada di daftar, isi estimasi sendiri. ')+(days>0?'Rusak ±'+fd(new Date(F.beli).getTime()+days*864e5):'')}
+function submitF(){const n=F.n.trim();if(!n)return alert('Isi nama barang dulu.');const beli=new Date(F.beli).getTime(),d=+F.estv*(F.estu==='jam'?1/24:1);if(!beli||!(d>0))return alert('Periksa tanggal beli & estimasi awet.');
+const o={n,c:F.c,w:F.w,u:F.u,k:F.k,beli,loc:F.loc,open:F.open,exp:beli+d*864e5};
+if(ed){Object.assign(S.items.find(i=>i.id===ed),o)}else{S.items.push({id:S.nid++,...o});perm()}
+ed=null;save();go('stok')}
+function detail(id){const i=S.items.find(x=>x.id===id),r=i.exp-Date.now();
+$('shc').innerHTML=`<h1 style="color:var(--t)">${esc(i.n)}</h1><div class="mt">${LI[i.loc]} ${LOC[i.loc]} · ${CATS[i.c]} · ${i.k==='B'?'Basah':'Kering'}${i.w?' · '+esc(i.w)+' '+i.u:''}</div><div class="mt">Dibeli ${fd(i.beli)}<br>Perkiraan rusak ${fd(i.exp)} (${r<=0?'sudah ':''}${rem(r)})</div>
+${[0,1,2].filter(l=>l!==i.loc).map(l=>`<button class="btn s" onclick="mv(${id},${l})">${LI[l]} Pindahkan ke ${LOC[l]}</button>`).join('')}
+<button class="btn s" onclick="editI(${id})">✏️ Ubah data</button><button class="btn" onclick="del(${id})">✅ Habis dipakai / dibuang</button><button class="btn s" style="border:0;color:var(--m)" onclick="cl()">Tutup</button>`;$('sh').style.display='flex'}
+const cl=()=>$('sh').style.display='none';
+function mv(id,l){const i=S.items.find(x=>x.id===id),n=Date.now();if(i.exp>n){const p=findP(i.n),tot=i.exp-i.beli,fr=(i.exp-n)/tot,nt=p?est(p,l,i.open,i.k)*864e5:tot*MUL[l]/MUL[i.loc];i.exp=n+fr*nt}i.loc=l;save();cl();draw()}
+function editI(id){const i=S.items.find(x=>x.id===id),d=(i.exp-i.beli)/864e5;ed=id;F={n:i.n,c:i.c,w:i.w,u:i.u,k:i.k,beli:new Date(i.beli-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),loc:i.loc,open:i.open,estv:d<1?Math.max(1,Math.round(d*24)):Math.round(d*10)/10,estu:d<1?'jam':'hari',man:true,p:findP(i.n)};cl();tab='tambah';nav();draw()}
+function del(id){S.items=S.items.filter(i=>i.id!==id);save();cl();draw()}
+function aturH(){return`<h1>⚙️ Pengaturan</h1><b>Ingatkan sebelum barang rusak:</b>${[[72,'3 hari sebelumnya'],[24,'1 hari sebelumnya'],[6,'6 jam sebelumnya'],[1,'1 jam sebelumnya']].map(([h,l])=>`<label class="ck" style="color:var(--t);font-size:15px;margin:0"><input type="checkbox" ${S.off.includes(h)?'checked':''} onchange="tg(${h},this.checked)">${l}</label>`).join('')}<div class="hint">Anda juga selalu diberi notifikasi saat barang diperkirakan sudah rusak.</div>
+<button class="btn" onclick="perm(1)">🔔 Izinkan notifikasi</button><button class="btn s" onclick="tes()">Tes notifikasi (5 detik)</button><button class="btn s" style="color:#c62828;border-color:#c62828" onclick="if(confirm('Hapus semua data stok?')){S.items=[];save();alert('Data dihapus.')}">Hapus semua data</button>
+<p class="hint" style="margin-top:20px">Stok Dapur v${V} · data tersimpan di HP ini. Estimasi awet adalah perkiraan umum; selalu cek bau, warna, dan tekstur sebelum dikonsumsi.</p>`}
+function tg(h,on){S.off=S.off.filter(x=>x!==h);if(on)S.off.push(h);S.off.sort((a,b)=>b-a);save()}
+async function perm(show){if(!LN){if(show)alert('Notifikasi hanya aktif di aplikasi Android.');return false}try{const p=await LN.requestPermissions();if(show)alert(p.display==='granted'?'Notifikasi aktif ✅':'Izin notifikasi ditolak. Aktifkan lewat Pengaturan HP.');return p.display==='granted'}catch(e){return false}}
+async function tes(){if(!LN)return alert('Hanya di aplikasi Android.');if(await perm())await LN.schedule({notifications:[{id:999999,title:'Tes Stok Dapur',body:'Notifikasi berfungsi ✅',schedule:{at:new Date(Date.now()+5000)},channelId:'stok'}]});alert('Notifikasi tes akan muncul 5 detik lagi. Tutup aplikasi untuk mencobanya.')}
+async function resched(){if(!LN)return;try{const p=await LN.getPending();if(p.notifications.length)await LN.cancel({notifications:p.notifications.map(x=>({id:x.id}))});const now=Date.now(),L=[];
+S.items.forEach(it=>[...S.off,0].forEach((h,j)=>{const at=it.exp-h*36e5;if(at>now+5000)L.push({id:it.id*10+j,title:h?'⏰ '+it.n+' hampir rusak':'🚨 '+it.n+' sudah rusak?',body:h?it.n+' diperkirakan rusak dalam '+hrs(h)+' ('+fd(it.exp)+'). Segera dipakai!':it.n+' diperkirakan sudah rusak/busuk sekarang. Cek dan buang jika perlu.',schedule:{at:new Date(at),allowWhileIdle:true},channelId:'stok'})}));
+if(L.length)await LN.schedule({notifications:L})}catch(e){}}
+(async()=>{nav();draw();setInterval(()=>{if(tab==='stok'&&$('lst'))list()},60000);if(LN){try{await LN.createChannel({id:'stok',name:'Pengingat Stok',importance:5,visibility:1,vibration:true})}catch(e){}await perm();resched()}})();
+</script></body></html>

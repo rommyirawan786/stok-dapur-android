@@ -561,26 +561,6 @@ function draw(){
   if(tab==='tambah')upd();
 }
 
-function seedDemo(){
-  const n=Date.now(),H=36e5,D=24*H;
-  const m=(nm,c,w,u,k,loc,ago,left,open)=>({id:S.nid++,n:nm,c,w,u,k,loc,open:!!open,beli:n-ago,exp:n+left});
-  S.items=[
-    m('Bayam','SY','250','g','B',1,3*D,5*H),
-    m('Daging ayam (potong)','DG','500','g','B',1,.5*D,1.4*D),
-    m('Tempe','TT','2','pcs','B',1,2*D,2.6*D),
-    m('Tomat','SY','500','g','B',0,2*D,2.8*D),
-    m('Pisang','BH','1','sisir','B',0,2*D,2*D),
-    m('Jus buah segar','MN','500','ml','B',1,6*H,1.7*D),
-    m('Telur ayam','TL','10','butir','B',1,4*D,31*D),
-    m('Susu UHT (belum dibuka)','SU','1','liter','B',0,20*D,160*D),
-    m('Nugget','FZ','500','g','B',2,10*D,260*D),
-    m('Beras','PK','5','kg','K',0,30*D,150*D),
-    m('Nasi putih matang','MJ','1','porsi','B',0,9*H,-3*H)
-  ];
-  save();
-  draw();
-}
-
 function stokH(){
   const n=Date.now();
   const tot=S.items.length;
@@ -613,7 +593,6 @@ function stokH(){
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
             Catat Belanjaan
           </button>
-          ${!tot?`<button type="button" class="btn-hero-ghost" onclick="seedDemo()">Isi Contoh Stok</button>`:''}
         </div>
       </div>
     </div>
@@ -690,7 +669,7 @@ function list(){
       <div class="empty-btns">
         ${S.items.length
           ?`<button type="button" class="btn" style="width:auto" onclick="q='';flt='all';draw()">Tampilkan Semua</button>`
-          :`<button type="button" class="btn" style="width:auto" onclick="go('tambah')">Tambah Stok Pertama</button><button type="button" class="btn sec" style="width:auto" onclick="seedDemo()">Isi Data Contoh</button>`}
+          :`<button type="button" class="btn" style="width:auto" onclick="go('tambah')">Tambah Stok Pertama</button>`}
       </div>
     </div>`;
     return;
@@ -975,7 +954,6 @@ function aturH(){
       <h2 class="panel-title">Kelola Data Lokal</h2>
       <p class="panel-sub">Seluruh catatan stok tersimpan secara lokal di browser atau perangkat Anda.</p>
       <div class="btn-stack" style="margin-top:0">
-        <button type="button" class="btn sec" onclick="seedDemo();msg('Data contoh berhasil ditambahkan ke daftar stok.')">Muat Data Contoh</button>
         <button type="button" class="btn danger" onclick="resetAll()">Hapus Semua Data</button>
       </div>
       <div class="hint-box" style="margin-top:16px">Estimasi ketahanan merupakan perkiraan umum. Selalu periksa bau, warna, dan tekstur makanan sebelum dimasak atau dikonsumsi.</div>

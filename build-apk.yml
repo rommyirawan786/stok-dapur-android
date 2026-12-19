@@ -1,4 +1,4 @@
-name: Build APK
+name: Build Stok Dapur APK
 on:
   push:
   workflow_dispatch:
@@ -14,6 +14,12 @@ jobs:
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
+      - name: Baca versi aplikasi
+        id: meta
+        run: |
+          VER=$(grep -oE "const V='[^']+'" www/index.html | head -n1 | cut -d"'" -f2)
+          if [ -z "$VER" ]; then VER=$(node -p "require('./package.json').version"); fi
+          echo "version=$VER" >> "$GITHUB_OUTPUT"
       - name: Izin notifikasi
         run: |
           M=android/app/src/main/AndroidManifest.xml
@@ -21,7 +27,10 @@ jobs:
       - name: Build debug APK
         working-directory: android
         run: ./gradlew assembleDebug
+      - name: Ganti nama APK
+        run: |
+          cp android/app/build/outputs/apk/debug/app-debug.apk "android/app/build/outputs/apk/debug/Stok-Dapur-v${{ steps.meta.outputs.version }}.apk"
       - uses: actions/upload-artifact@v4
         with:
-          name: stok-dapur-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Stok-Dapur-v${{ steps.meta.outputs.version }}
+          path: android/app/build/outputs/apk/debug/Stok-Dapur-v${{ steps.meta.outputs.version }}.apk

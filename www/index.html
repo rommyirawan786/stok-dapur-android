@@ -50,7 +50,9 @@ button{cursor:pointer}
 /* Top Navigation Bar */
 .topbar{position:static;padding-top:env(safe-area-inset-top);background:var(--bg);border-bottom:1px solid var(--border)}
 .topbar-in{max-width:1160px;margin:0 auto;padding:0 16px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand-wrap{display:flex;align-items:baseline;gap:8px;min-width:0;flex-shrink:0}
 .brand{font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--text);text-decoration:none;white-space:nowrap;flex-shrink:0;background:none;border:0;padding:0}
+.brand-ver{font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;flex-shrink:0}
 .topnav{display:none;align-items:center;gap:28px}
 .topnav button{background:none;border:0;padding:8px 2px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;flex-shrink:0;position:relative;transition:color .18s var(--ease)}
 .topnav button:hover{color:var(--text)}
@@ -321,7 +323,10 @@ button{cursor:pointer}
 <body>
 <header class="topbar">
   <div class="topbar-in">
-    <button class="brand" type="button" onclick="go('stok')">Stok Dapur</button>
+    <div class="brand-wrap">
+      <button class="brand" type="button" onclick="go('stok')">Stok Dapur</button>
+      <span class="brand-ver" id="appver"></span>
+    </div>
     <nav class="topnav" id="topnav" aria-label="Navigasi utama"></nav>
     <span class="mob-stat num" id="mobstat"></span>
     <button class="top-cta" type="button" onclick="go('tambah')">
@@ -624,7 +629,7 @@ function stokH(){
       <img class="hero-img" src="assets/kitchen_pantry_hero.jpg" alt="Bahan makanan segar dan stoples penyimpanan dapur tertata rapi" referrerPolicy="no-referrer" onerror="this.style.display='none'">
       <div class="hero-scrim"></div>
       <div class="hero-body">
-        <p class="hero-kicker">Inventaris Dapur Rumah</p>
+        <p class="hero-kicker">Inventaris Dapur Rumah · v${esc(V)}</p>
         <h1 class="hero-title">Jaga bahan tetap segar, kurangi makanan terbuang.</h1>
         <p class="hero-desc">Pantau masa simpan sayur, lauk, dan bahan kering di kulkas, freezer, maupun suhu ruang.</p>
         <div class="hero-actions">
@@ -1867,6 +1872,7 @@ if(L.length)await LN.schedule({notifications:L})}catch(e){}}
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape')cl()});
 (async()=>{
+  const av=$('appver');if(av)av.textContent='v'+V;
   nav();
   draw();
   setInterval(()=>{if(tab==='stok'&&$('lst'))renderList()},60000);

@@ -9,7 +9,9 @@
 <meta name="description" content="Catat stok makanan dan minuman rumah, pantau estimasi kesegaran, dan dapatkan pengingat sebelum bahan terbuang.">
 <meta property="og:title" content="Stok Dapur — Pelacak Kesegaran Bahan Makanan">
 <meta property="og:description" content="Catat stok makanan dan minuman rumah, pantau estimasi kesegaran, dan dapatkan pengingat sebelum bahan terbuang.">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%231b5e3f'/%3E%3Cpath d='M20 24h24l-2.5 22a4 4 0 0 1-4 3.5h-11a4 4 0 0 1-4-3.5L20 24Z' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linejoin='round'/%3E%3Cpath d='M26 24v-4a6 6 0 0 1 12 0v4' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:image" content="assets/app-icon.png">
+<link rel="icon" type="image/png" href="assets/app-icon.png">
+<link rel="apple-touch-icon" href="assets/app-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -50,9 +52,10 @@ button{cursor:pointer}
 /* Top Navigation Bar */
 .topbar{position:static;padding-top:env(safe-area-inset-top);background:var(--bg);border-bottom:1px solid var(--border)}
 .topbar-in{max-width:1160px;margin:0 auto;padding:0 16px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand-wrap{display:flex;align-items:baseline;gap:8px;min-width:0;flex-shrink:0}
-.brand{font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--text);text-decoration:none;white-space:nowrap;flex-shrink:0;background:none;border:0;padding:0}
-.brand-ver{font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;flex-shrink:0}
+.brand-wrap{display:flex;align-items:center;gap:8px;min-width:0;flex-shrink:0}
+.brand-ico{width:28px;height:28px;border-radius:8px;object-fit:cover;flex-shrink:0;display:block;box-shadow:0 1px 2px rgba(24,32,27,.12)}
+.brand{font-family:var(--font-display);font-size:20px;font-weight:700;letter-spacing:-.02em;color:var(--text);text-decoration:none;white-space:nowrap;flex-shrink:0;background:none;border:0;padding:0;line-height:1}
+.brand-ver{font-family:var(--font-mono);font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;flex-shrink:0;margin-top:3px}
 .topnav{display:none;align-items:center;gap:28px}
 .topnav button{background:none;border:0;padding:8px 2px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;flex-shrink:0;position:relative;transition:color .18s var(--ease)}
 .topnav button:hover{color:var(--text)}
@@ -324,6 +327,7 @@ button{cursor:pointer}
 <header class="topbar">
   <div class="topbar-in">
     <div class="brand-wrap">
+      <img class="brand-ico" src="assets/app-icon.png" alt="Ikon Stok Dapur" referrerPolicy="no-referrer">
       <button class="brand" type="button" onclick="go('stok')">Stok Dapur</button>
       <span class="brand-ver" id="appver"></span>
     </div>

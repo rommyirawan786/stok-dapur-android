@@ -14,6 +14,21 @@ jobs:
       - run: npm install
       - run: npx cap add android
       - run: npx cap sync android
+      - name: Ikon aplikasi alat dapur
+        run: |
+          command -v convert >/dev/null 2>&1 || (sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick)
+          SRC=www/assets/app-icon.png
+          RES=android/app/src/main/res
+          for pair in "mdpi:48:108" "hdpi:72:162" "xhdpi:96:216" "xxhdpi:144:324" "xxxhdpi:192:432"; do
+            D=${pair%%:*}; rest=${pair#*:}; S=${rest%%:*}; F=${rest#*:}
+            DIR="$RES/mipmap-$D"
+            mkdir -p "$DIR"
+            convert "$SRC" -resize "${S}x${S}" -strip "$DIR/ic_launcher.png"
+            convert "$SRC" -resize "${S}x${S}" -alpha set \( +clone -threshold 101% -fill white -draw "circle $((S/2)),$((S/2)) $((S/2)),0" \) -compose DstIn -composite -strip "$DIR/ic_launcher_round.png"
+            convert "$SRC" -resize "${F}x${F}" -strip "$DIR/ic_launcher_foreground.png"
+          done
+          mkdir -p "$RES/values"
+          printf '<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#1A593A</color>\n</resources>\n' > "$RES/values/ic_launcher_background.xml"
       - name: Baca versi aplikasi
         id: meta
         run: |

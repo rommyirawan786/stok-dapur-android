@@ -145,6 +145,9 @@ button{cursor:pointer}
 .l1 .pb i{background:#d97706}
 .l2 .pb i{background:#ea580c}
 .l3 .pb i{background:#b91c1c}
+.ic-tip{font-size:12.5px;line-height:1.45;color:var(--muted);padding-top:8px;border-top:1px dashed #e7ebe2;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;min-width:0}
+.ic-tip strong{color:var(--accent-dark);font-weight:600}
+.ic-tip.warn strong{color:var(--soon)}
 
 /* Urgent Priority Callout */
 .urgent-strip{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;min-width:0;padding:11px 14px;margin-bottom:14px;border-radius:14px;background:#fffaf2;border:1px solid #efd6b0;font-size:13.5px;color:#78350f}
@@ -688,6 +691,154 @@ function updClr(){
   if(b)b.style.display=q?'grid':'none';
 }
 
+const STORAGE_TIPS=[
+  // Kalengan & olahan spesifik (cek lebih dulu agar tidak tertangkap kata bahan mentah)
+  [/\bisi kaleng sudah dibuka\b/,'Segera pindahkan sisa isi kaleng ke wadah kaca/plastik tertutup di kulkas agar tidak bereaksi dengan logam dan cepat rusak.'],
+  [/\bsusu kental manis \(belum dibuka\)/,'Simpan kaleng belum dibuka di tempat sejuk dan kering. Setelah dibuka, pindahkan ke wadah kedap udara di kulkas.'],
+  [/\b(kaleng|sarden|kornet)\b/,'Simpan di tempat kering dan sejuk jauh dari panas. Setelah dibuka, segera pindahkan sisa isinya ke wadah tertutup di kulkas.'],
+  // Makanan beku
+  [/\bes krim\b/,'Simpan di bagian terdalam freezer dengan tutup rapat. Tempelkan plastik wrap di permukaan agar tidak terbentuk kristal es.'],
+  [/\b(nugget|sosis beku|dimsum|siomay|kentang goreng beku|sayur beku|seafood beku)\b/,'Selalu simpan di freezer. Setelah kemasan dibuka, segel rapat kembali agar tidak freezer burn, dan hindari mencair-bekukan ulang.'],
+  // Makanan jadi / matang
+  [/\brendang\b/,'Dinginkan dulu baru masuk wadah tertutup. Bagi per porsi jika dibekukan; panaskan sampai benar-benar mendidih saat akan disantap.'],
+  [/\b(pecel|gado-gado)\b/,'Pisahkan bumbu kacang dari sayurannya saat disimpan di kulkas agar sayur tidak cepat lembek dan berair.'],
+  [/\b(nasi putih|nasi goreng|bubur|sayur sop|lodeh|gulai|kari|soto|ayam goreng|ikan goreng|tempe .*goreng|tahu goreng|lontong|ketupat|gorengan|mi .*goreng|bihun goreng|telur rebus|telur dadar|bakso .*matang|mie ayam|makanan sisa)\b/,'Biarkan uap panas hilang (maks 2 jam di suhu ruang), lalu simpan di wadah kedap udara di kulkas dan panaskan merata sebelum dimakan.'],
+  // Saus, bumbu olahan, minuman seduh/kemasan, & tepung (cek sebelum bahan mentah)
+  [/\b(kecap|saus|mayones|sambal botolan|selai)\b/,'Bersihkan mulut botol setelah dituang, tutup rapat, lalu simpan di kulkas setelah dibuka agar warna dan rasa tetap segar.'],
+  [/\bsambal matang\b/,'Gunakan sendok bersih dan kering setiap mengambil, simpan di wadah kaca tertutup di kulkas; pastikan ada lapisan minyak di permukaan agar awet.'],
+  [/\b(tepung|maizena)\b/,'Pindahkan ke toples kedap udara di tempat kering dan gelap agar tidak lembap, berkutu, atau menyerap bau menyengat.'],
+  [/\bair galon\b/,'Letakkan jauh dari sinar matahari langsung, bersihkan keran/dispenser berkala, dan tutup rapat setiap penggantian galon.'],
+  [/\b(jus buah segar|jamu|air rebusan|es teh|minuman seduh)\b/,'Segera dinginkan dan simpan di botol kaca tertutup rapat di kulkas agar tidak cepat asam atau terfermentasi.'],
+  [/\b(jus kemasan|teh .*botol|sirup|soda|minuman kaleng|air mineral)\b/,'Simpan jauh dari panas dan matahari. Setelah dibuka, tutup rapat dan simpan di kulkas agar kesegaran tetap terjaga.'],
+  [/\bkopi .*sachet|minuman sachet\b/,'Simpan di wadah tertutup kering agar bubuk tidak menggumpal akibat udara lembap.'],
+  // Telur (cek sebelum daging agar "Telur ayam" tidak tertangkap kata "ayam")
+  [/\btelur (bebek|asin)\b/,'Simpan di tempat sejuk kering atau rak tengah kulkas dalam wadah tertutup dengan ujung runcing menghadap ke bawah.'],
+  [/\b(telur ayam|telur puyuh)\b/,'Simpan utuh dalam karton atau wadah tertutup di rak tengah kulkas (bukan di pintu). Jangan dicuci dulu agar lapisan pelindung alami tetap utuh.'],
+  // Sayuran daun & rempah daun
+  [/\b(bayam|kangkung|sawi hijau|caisim|pakcoy|daun singkong)\b/,'Jangan dicuci dulu sebelum disimpan. Bungkus tisu kering lalu masukkan wadah tertutup atau plastik berlubang di kulkas.'],
+  [/\bdaun kemangi\b/,'Petik daun atau simpan batangnya dalam gelas berisi sedikit air di kulkas, atau bungkus tisu lembap dalam wadah tertutup.'],
+  [/\b(brokoli|kembang kol)\b/,'Simpan dalam kondisi kering di kantong berlubang di kulkas. Untuk stok lama, blansir 2 menit lalu bekukan di freezer.'],
+  [/\b(sawi putih|kol|kubis)\b/,'Buang daun luar yang layu, bungkus rapat dengan plastik wrap atau tisu kering, lalu simpan di laci sayur kulkas.'],
+  [/\bdaun bawang|seledri\b/,'Bungkus tisu dapur sedikit lembap lalu simpan di wadah tertutup di kulkas. Bisa juga diiris dan dibekukan untuk tumisan.'],
+  [/\bdaun jeruk|daun salam\b/,'Lap kering, masukkan kantong zip-lock atau wadah kedap udara bersama tisu. Daun jeruk bisa dibekukan agar aromanya awet berbulan-bulan.'],
+  // Sayuran akar, batang, & buah
+  [/\bwortel\b/,'Potong pucuk daunnya, bungkus tisu kering dalam kantong tertutup di laci kulkas. Hindari menempel langsung dengan apel atau pisang.'],
+  [/\b(kentang|ubi jalar)\b/,'Simpan di tempat sejuk, kering, dan gelap (bukan kulkas agar pati tidak berubah menjadi manis). Pisahkan dari bawang.'],
+  [/\bsingkong\b/,'Simpan tanpa dikupas di tempat sejuk maks 2 hari. Jika ingin lebih awet, kupas, potong, lalu rendam air di kulkas atau bekukan di freezer.'],
+  [/\btomat\b/,'Simpan di suhu ruang menjauh dari sinar matahari agar matang merata. Jika sudah sangat matang, baru pindah ke kulkas agar tidak cepat lembek.'],
+  [/\btimun\b/,'Lap kering lalu bungkus tisu dan simpan di wadah tertutup di rak tengah kulkas (bukan bagian paling dingin agar tidak berair).'],
+  [/\bterong\b/,'Simpan kering tanpa dicuci di kantong kertas atau wadah berlubang di kulkas. Hindari menumpuk terlalu berat agar tidak memar.'],
+  [/\b(buncis|kacang panjang)\b/,'Jangan dicuci atau dipotong dulu. Bungkus tisu kering lalu masukkan wadah kedap udara di laci sayur kulkas.'],
+  [/\blabu siam\b/,'Simpan utuh di tempat sejuk atau bungkus plastik berlubang di laci sayur kulkas. Jika sudah dibelah, tutup permukaannya dengan plastik wrap.'],
+  [/\blabu kuning\b/,'Simpan utuh di tempat kering dan sejuk agar tahan berbulan-bulan. Setelah dipotong, bungkus rapat plastik wrap dan simpan di kulkas.'],
+  [/\bjagung manis\b/,'Biarkan kulitnya tetap menempel dan simpan di kulkas agar rasa manisnya tidak cepat berubah menjadi pati.'],
+  [/\bpare\b/,'Bungkus tisu kering lalu simpan di kantong berlubang di laci sayur kulkas. Jika sudah diiris, buang biji dan simpan di wadah tertutup.'],
+  [/\btauge\b/,'Bilas bersih lalu rendam dalam wadah tertutup berisi air dingin di kulkas. Ganti airnya setiap hari agar tetap renyah.'],
+  [/\bjamur\b/,'Jangan dicuci dulu dan hindari plastik rapat. Simpan di kantong kertas cokelat atau wadah berlapis tisu di kulkas agar tidak berlendir.'],
+  [/\bcabai\b/,'Petik tangkainya, lap benar-benar kering, simpan di wadah kedap berlapis tisu bersama 1 siung bawang putih kupas di kulkas.'],
+  [/\bbawang (merah|putih|bombay)\b/,'Simpan di keranjang terbuka yang sejuk, kering, dan berventilasi baik. Jangan simpan di kulkas atau dekat kentang agar tidak bertunas.'],
+  // Buah-buahan
+  [/\bpisang\b/,'Gantung atau taruh di suhu ruang, lalu bungkus pangkal tangkainya dengan plastik wrap untuk memperlambat pematangan.'],
+  [/\b(apel|pir)\b/,'Simpan di laci sayur kulkas dalam kantong berlubang dan pisahkan dari sayuran hijau atau pisang agar tidak cepat layu.'],
+  [/\b(jeruk|lemon|jeruk nipis)\b/,'Simpan di suhu ruang sejuk hingga seminggu, atau masukkan kantong berlubang di kulkas agar kulit tidak cepat mengering.'],
+  [/\b(mangga|pepaya|jambu biji|alpukat|buah naga|kiwi|belimbing|manggis)\b/,'Matangkan dulu di suhu ruang; begitu empuk dan harum, pindahkan ke kulkas agar tidak cepat terlalu matang.'],
+  [/\b(semangka|melon)\b/,'Simpan utuh di tempat sejuk. Setelah dipotong, tutup rapat dengan plastik wrap atau masukkan wadah kedap udara di kulkas.'],
+  [/\b(anggur|stroberi)\b/,'Jangan dicuci sebelum dimakan. Simpan dalam wadah berlubang berlapis tisu kering di kulkas agar tidak cepat berjamur.'],
+  [/\bnanas\b/,'Simpan utuh di suhu ruang sejuk. Setelah dikupas, potong dan simpan dalam wadah tertutup rapat di kulkas atau bekukan.'],
+  [/\bsalak|rambutan\b/,'Simpan di suhu ruang yang tidak panas dalam wadah terbuka agar tidak lembap, atau masukkan kantong kertas di kulkas untuk lebih tahan lama.'],
+  [/\bdurian\b/,'Simpan daging buahnya dalam wadah benar-benar kedap udara di kulkas atau freezer agar aroma tidak menyebar ke bahan lain.'],
+  [/\bkelapa muda\b/,'Simpan utuh di tempat teduh. Jika sudah dibuka, pindahkan air dan dagingnya ke wadah tertutup rapat di kulkas dan segera habiskan.'],
+  // Daging, unggas, & olahan (jeroan dicek sebelum daging/ayam)
+  [/\b(hati|ampela|jeroan|babat)\b/,'Bersihkan lalu langsung simpan di wadah tertutup di bagian terdingin kulkas atau bekukan per porsi karena sangat cepat berbau.'],
+  [/\b(daging sapi|daging kambing|daging giling|iga|tulang sapi|daging bebek|ayam)\b/,'Jangan dicuci jika akan dibekukan. Bagi per porsi masak, bungkus rapat plastik kedap/zip-lock agar tidak terkena freezer burn.'],
+  [/\b(sosis|bakso)\b/,'Setelah kemasan dibuka, pindahkan ke wadah kedap udara di kulkas atau bekukan per porsi agar tidak berlendir dan mudah diambil.'],
+  // Ikan & seafood
+  [/\b(ikan asin|teri kering)\b/,'Simpan dalam wadah kedap udara di tempat kering dan sejuk, atau masukkan kulkas/freezer agar tidak berjamur dan tengik.'],
+  [/\bikan pindang\b/,'Simpan dalam wadah tertutup rapat di kulkas maksimal 3 hari; bungkus rapat jika ingin dibekukan agar tidak berbau amis.'],
+  [/\b(ikan|udang|cumi|kepiting|kerang)\b/,'Bersihkan isi perut, kucuri sedikit jeruk nipis, lalu bagi per porsi dalam wadah kedap udara. Simpan di chiller paling dingin atau langsung bekukan.'],
+  // Susu, keju, & santan
+  [/\bsusu uht\b/,'Selama belum dibuka, simpan di tempat sejuk jauh dari matahari. Setelah dibuka, wajib simpan di kulkas dan habiskan dalam 3–4 hari.'],
+  [/\bsusu (segar|pasteurisasi)\b/,'Selalu simpan di rak tengah kulkas (bukan di pintu) dan segera tutup rapat setiap selesai dituang agar tidak cepat asam.'],
+  [/\bsusu bubuk\b/,'Simpan di tempat kering dan sejuk dalam kaleng/wadah kedap udara, pastikan sendok takar selalu kering agar tidak menggumpal.'],
+  [/\bsusu kental manis\b/,'Jika sudah dibuka, pindahkan dari kaleng ke wadah kaca/plastik kedap udara atau tutup rapat lalu simpan di kulkas.'],
+  [/\bkeju\b/,'Bungkus rapat dengan kertas roti/baking paper lalu lapisi plastik atau wadah kedap udara di kulkas agar tidak berjamur atau mengering.'],
+  [/\byoghurt\b/,'Simpan di rak tengah kulkas dengan tutup rapat. Selalu gunakan sendok bersih dan kering agar tidak cepat terkontaminasi jamur.'],
+  [/\b(mentega|margarin)\b/,'Tutup rapat kembali kemasannya dan simpan di wadah tertutup di kulkas agar tidak menyerap bau makanan lain dan tidak tengik.'],
+  [/\bkrim|whipped cream\b/,'Simpan di bagian dingin kulkas dengan tutup rapat dan jangan dikocok sebelum digunakan agar teksturnya tetap stabil.'],
+  [/\bsantan\b/,'Santan cepat asam di suhu ruang. Segera simpan di kulkas, atau rebus sebentar / bekukan dalam cetakan es agar awet berminggu-minggu.'],
+  // Tahu, tempe, & oncom
+  [/\btahu\b/,'Bilas bersih, rendam seluruhnya dalam air matang dingin di wadah tertutup di kulkas. Ganti air rendamannya setiap hari.'],
+  [/\btempe\b/,'Bungkus daun pisang atau kertas roti lalu masukkan wadah tertutup/zip-lock di kulkas agar fermentasi melambat. Bisa juga dikukus sebentar lalu dibekukan.'],
+  [/\boncom\b/,'Bungkus kering dengan kertas atau tisu lalu simpan di wadah tertutup di kulkas. Hindari plastik basah agar tidak berlendir.'],
+  // Bahan pokok & kering
+  [/\b(beras|ketan)\b/,'Simpan di wadah kering kedap udara di tempat sejuk. Tambahkan beberapa lembar daun salam atau siung bawang putih kering untuk mengusir kutu.'],
+  [/\bgula merah|aren\b/,'Bungkus rapat dan simpan di wadah kedap udara di tempat kering atau kulkas agar tidak meleleh dan mengundang semut.'],
+  [/\b(gula pasir|garam)\b/,'Simpan dalam toples kering kedap udara di tempat sejuk agar tidak menggumpal atau mencair akibat kelembapan.'],
+  [/\bminyak goreng\b/,'Simpan di botol tertutup rapat di tempat sejuk dan gelap, jauh dari panas kompor agar tidak cepat berbau tengik.'],
+  [/\b(mie instan|bihun|soun|pasta|makaroni)\b/,'Simpan di tempat kering dan sejuk. Jika kemasan sudah dibuka, ikat rapat atau pindah ke wadah kedap udara agar tidak apek.'],
+  [/\bkacang (hijau|tanah|kedelai|merah)\b/,'Simpan dalam wadah benar-benar kering dan kedap udara di tempat sejuk/gelap agar tidak berjamur, berkutu, atau bau tengik.'],
+  [/\b(oatmeal|sereal)\b/,'Tutup klip kemasan rapat-rapat atau pindahkan ke toples kedap udara agar tetap renyah dan tidak lembap.'],
+  [/\b(kopi|teh|cokelat bubuk)\b/,'Simpan di wadah kedap udara berwarna gelap di tempat sejuk kering (bukan di kulkas) agar aroma tetap terjaga.'],
+  [/\b(baking powder|soda kue|ragi)\b/,'Tutup rapat setelah dipakai di tempat sejuk kering. Ragi yang sudah dibuka lebih awet disimpan di wadah kedap di dalam kulkas.'],
+  // Bumbu, rempah segar & kering
+  [/\b(jahe|kunyit|lengkuas|kencur)\b/,'Bungkus tisu dapur lalu masukkan kantong berlubang di kulkas, atau simpan di wadah kering berventilasi di suhu ruang yang sejuk.'],
+  [/\bserai\b/,'Buang lapisan luar yang kering, bungkus tisu lembap lalu simpan di wadah tertutup di kulkas. Bisa juga dipotong dan dibekukan.'],
+  [/\bkelapa parut\b/,'Cepat basi di suhu ruang; segera kukus 10 menit dengan sedikit garam lalu dinginkan sebelum disimpan di kulkas atau freezer.'],
+  [/\bbumbu halus\b/,'Tumis sampai matang dan berminyak dulu sebelum masuk toples kaca bersih di kulkas agar jauh lebih awet dan tidak berjamur.'],
+  [/\b(kemiri|ketumbar|jinten|merica|lada|kaldu|bumbu racik|terasi|asam jawa)\b/,'Simpan di wadah kedap udara yang kering dan sejuk. Gunakan sendok kering saat mengambil agar tidak menggumpal atau berjamur.'],
+  [/\bcuka|madu\b/,'Simpan botol tertutup rapat di suhu ruang yang sejuk dan gelap; madu tidak perlu masuk kulkas agar tidak mengkristal.'],
+  // Roti & kue
+  [/\b(roti tawar|roti manis|bolu|cake|donat)\b/,'Simpan di wadah tertutup di suhu ruang sejuk (bukan kulkas agar tidak cepat keras). Untuk stok lebih lama, bungkus per porsi dan bekukan di freezer.'],
+  [/\bkue basah\b/,'Simpan di wadah tertutup di suhu ruang maks sehari atau di kulkas agar tidak cepat basi. Hangatkan kembali sebelum disajikan.'],
+  [/\bkue kering\b/,'Pastikan benar-benar dingin lalu simpan di toples kedap udara berlapis kertas/tisu kering agar tetap renyah dan tidak melempem.'],
+  // Snack
+  [/\b(biskuit|wafer|keripik|kerupuk|emping|kacang kemasan)\b/,'Segera klip rapat atau pindahkan ke toples kedap udara agar kerenyahan terjaga dan tidak tengik.'],
+  [/\bcokelat batang|permen\b/,'Simpan di tempat sejuk kering (18–22°C) jauh dari panas agar tidak meleleh atau memunculkan bercak putih.'],
+  [/\b(abon|dendeng)\b/,'Simpan di wadah kedap udara yang kering dan sejuk. Selalu ambil dengan sendok bersih dan kering agar tidak cepat tengik.']
+];
+
+const CAT_TIPS={
+  SY:'Jangan dicuci dulu sebelum disimpan. Bungkus tisu kering lalu masukkan wadah tertutup atau plastik berlubang di kulkas.',
+  BH:'Simpan buah yang belum matang di suhu ruang. Jika sudah matang atau dipotong, tutup rapat dan simpan di kulkas.',
+  DG:'Bagi per porsi masak dalam wadah/plastik kedap udara. Simpan di chiller paling dingin atau langsung bekukan agar tetap segar.',
+  IK:'Bersihkan dan beri sedikit perasan jeruk nipis, lalu simpan di wadah kedap udara di bagian terdingin kulkas atau freezer.',
+  TL:'Simpan utuh dalam wadah tertutup di rak tengah kulkas (bukan di pintu) tanpa dicuci terlebih dahulu.',
+  SU:'Selalu tutup rapat kembali setelah dibuka dan simpan di rak tengah kulkas agar suhu tetap stabil.',
+  TT:'Simpan di wadah tertutup rapat di dalam kulkas agar tekstur tetap segar dan tidak cepat berlendir atau asam.',
+  PK:'Simpan di toples kedap udara yang kering, sejuk, dan jauh dari cahaya matahari agar tidak lembap atau berkutu.',
+  BM:'Simpan bumbu kering di wadah kedap udara; bumbu segar dibungkus tisu di kulkas; bumbu botolan ditutup rapat di kulkas setelah dibuka.',
+  RK:'Simpan di wadah tertutup di suhu ruang sejuk agar tidak cepat kering. Untuk stok lebih lama, bekukan per porsi di freezer.',
+  MN:'Simpan jauh dari matahari. Setelah kemasan dibuka, tutup rapat dan simpan di kulkas.',
+  SN:'Klip rapat kemasan atau pindahkan ke toples kedap udara agar tetap renyah dan tidak tengik.',
+  MJ:'Tunggu uap panas hilang, simpan di wadah kedap udara di kulkas, dan panaskan merata sebelum disajikan kembali.',
+  FZ:'Simpan di bagian terdalam freezer dengan kemasan tertutup rapat agar bebas freezer burn; jangan bekukan ulang setelah dicairkan.',
+  KL:'Simpan kaleng belum dibuka di tempat sejuk kering. Setelah dibuka, pindahkan sisa isi ke wadah non-logam tertutup di kulkas.',
+  LN:'Simpan di wadah tertutup rapat sesuai sifat bahan (kering di suhu ruang sejuk, basah di kulkas).'
+};
+
+function getStorageTip(name,cat,loc,open,k){
+  const n=String(name||'').toLowerCase().trim();
+  const p=findP(name);
+  let tip=CAT_TIPS[cat]||CAT_TIPS.LN;
+  if(n){
+    for(const [re,t] of STORAGE_TIPS){
+      if(re.test(n)){tip=t;break}
+    }
+  }
+  const extra=[];
+  if(p&&!p.e[loc]){
+    const rec=[1,2,0].find(i=>p.e[i]>0);
+    if(rec!==undefined&&rec!==loc)extra.push(`Lebih tahan lama jika disimpan di ${LOC[rec]}.`);
+  }
+  if(open&&!/dibuka|sisa/.test(tip)){
+    extra.push(k==='K'?'Kemasan sudah dibuka, segel rapat agar tidak lembap.':'Sudah dibuka, simpan tertutup rapat dan utamakan segera dipakai.');
+  }
+  if(loc===2&&!/freezer|beku/.test(tip)){
+    extra.push('Bungkus kedap udara di freezer agar terhindar dari bunga es.');
+  }
+  return {text:extra.length?tip+' '+extra.join(' '):tip,warn:Boolean(p&&!p.e[loc])};
+}
+
 function renderList(){
   const n=Date.now();
   const a=S.items
@@ -717,6 +868,7 @@ function renderList(){
     const pc=Math.max(4,Math.min(100,(r/span)*100));
     const lv=lvl(r);
     const meta=[LOC[i.loc],i.k==='B'?'Basah':'Kering',i.w?`${esc(i.w)} ${esc(i.u)}`:'',i.open?'Sudah dibuka':''].filter(Boolean);
+    const st=getStorageTip(i.n,i.c,i.loc,i.open,i.k);
     return `
     <article class="item-card l${lv}" role="button" tabindex="0" onclick="detail(${i.id})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();detail(${i.id})}">
       <div class="ic-head">
@@ -735,13 +887,113 @@ function renderList(){
           <span class="num">Rusak ±${fshort(i.exp)}</span>
         </div>
         <div class="pb" aria-hidden="true"><i style="width:${pc.toFixed(1)}%"></i></div>
+        <div class="ic-tip${st.warn?' warn':''}"><strong>Tips simpan:</strong> ${esc(st.text)}</div>
       </div>
     </article>`;
   }).join('')}</div>`;
 }
 
+const ALL_UNITS=['g','kg','ml','liter','butir','pcs','buah','potong','papan','bungkus','ikat','ekor','sisir','bonggol','batang','lembar','ruas','botol','kaleng','kotak','sachet','cup','gelas','galon','toples','porsi'];
+
+function getUnitList(name,cat){
+  const n=String(name||'').toLowerCase();
+  if(/\btempe\b/.test(n)&&!/goreng/.test(n))return ['bungkus','papan','potong','g','kg','pcs'];
+  if(/\boncom\b/.test(n))return ['bungkus','papan','potong','g','kg'];
+  if(/\btahu\b/.test(n)&&!/goreng/.test(n))return ['bungkus','potong','pcs','g','kg'];
+  if(/\btelur\b/.test(n)){
+    if(/rebus|dadar/.test(n))return ['butir','porsi','potong','pcs'];
+    if(/bebek|asin/.test(n))return ['butir','pcs','kg','g','bungkus'];
+    if(/puyuh/.test(n))return ['butir','bungkus','g','kg','pcs'];
+    return ['kg','g','butir','pcs','bungkus'];
+  }
+  if(/\b(bayam|kangkung|sawi hijau|caisim|pakcoy|daun bawang|seledri|daun kemangi|daun singkong)\b/.test(n))return ['ikat','bungkus','g','kg','pcs'];
+  if(/\b(daun jeruk|daun salam)\b/.test(n))return ['lembar','ikat','bungkus','g'];
+  if(/\bserai\b/.test(n))return ['batang','ikat','bungkus','g'];
+  if(/\b(jahe|kunyit|lengkuas|kencur)\b/.test(n))return ['ruas','g','kg','bungkus'];
+  if(/\b(sawi putih|kol|kubis|brokoli|kembang kol)\b/.test(n))return ['bonggol','buah','g','kg','bungkus'];
+  if(/\b(tauge|jamur)\b/.test(n)&&!/kaleng/.test(n))return ['bungkus','g','kg'];
+  if(/\b(jagung|tomat|timun|terong|labu siam|labu kuning|pare)\b/.test(n))return ['buah','kg','g','bungkus'];
+  if(/\bpisang\b/.test(n))return ['sisir','buah','kg','g'];
+  if(/\brambutan\b/.test(n))return ['ikat','kg','g','bungkus'];
+  if(/\b(anggur|stroberi|salak|manggis|jambu)\b/.test(n))return ['kg','g','bungkus','buah'];
+  if(/\bayam utuh\b/.test(n))return ['ekor','kg','g','potong'];
+  if(/\b(sosis beku|nugget|dimsum|siomay|kentang goreng|sayur beku|seafood beku)\b/.test(n))return ['bungkus','pcs','g','kg'];
+  if(/\bsosis\b/.test(n))return ['bungkus','pcs','g','kg'];
+  if(/\bbakso\b/.test(n)&&!/mie ayam/.test(n))return ['bungkus','butir','g','kg'];
+  if(/\bikan pindang\b/.test(n))return ['bungkus','ekor','g','kg'];
+  if(/\b(ikan asin|teri)\b/.test(n))return ['g','kg','bungkus'];
+  if(/\b(susu kental manis)\b/.test(n))return ['kaleng','sachet','g','ml','bungkus'];
+  if(/\b(susu bubuk)\b/.test(n))return ['g','kg','kotak','bungkus'];
+  if(/\b(susu uht|susu segar|krim|whipped)\b/.test(n))return ['ml','liter','kotak','botol','bungkus'];
+  if(/\bsantan\b/.test(n))return ['bungkus','ml','liter','kotak'];
+  if(/\byoghurt\b/.test(n))return ['cup','botol','ml','liter','pcs'];
+  if(/\b(keju|mentega|margarin)\b/.test(n))return ['bungkus','g','kg','pcs'];
+  if(/\b(beras|ketan)\b/.test(n))return ['kg','g','liter','bungkus'];
+  if(/\bminyak goreng\b/.test(n))return ['liter','ml','botol','bungkus'];
+  if(/\b(mie instan|bihun|soun|pasta|makaroni|oatmeal|sereal)\b/.test(n))return ['bungkus','g','kg','pcs'];
+  if(/\b(roti tawar)\b/.test(n))return ['bungkus','lembar','pcs'];
+  if(/\b(roti manis|kue basah|donat)\b/.test(n))return ['pcs','bungkus','kotak'];
+  if(/\b(kue kering|bolu|cake)\b/.test(n))return ['toples','kotak','potong','pcs','bungkus'];
+  if(/\b(kecap|saus|mayones|sambal botolan|cuka|madu|selai|sirup)\b/.test(n))return ['botol','ml','sachet','bungkus','g'];
+  if(/\b(bumbu racik|kaldu bubuk|terasi|ketumbar|merica|lada|kopi|teh|sachet)\b/.test(n))return ['bungkus','sachet','g','pcs','kotak'];
+  if(/\bair galon\b/.test(n))return ['galon','liter'];
+  if(/\bes krim\b/.test(n))return ['pcs','cup','kotak','ml','liter'];
+  if(/\b(minuman kaleng|sarden|tuna|kornet|kaleng)\b/.test(n)&&!/sudah dibuka/.test(n))return ['kaleng','g','pcs','bungkus'];
+  if(/\b(es teh|jamu|jus buah)\b/.test(n))return ['gelas','botol','ml','liter'];
+  if(cat==='SY')return ['g','kg','ikat','buah','bungkus','pcs'];
+  if(cat==='BH')return ['buah','kg','g','sisir','pcs','bungkus'];
+  if(cat==='DG')return ['g','kg','potong','bungkus','ekor'];
+  if(cat==='IK')return ['kg','g','ekor','potong','bungkus'];
+  if(cat==='TL')return ['kg','g','butir','pcs','bungkus'];
+  if(cat==='SU')return ['ml','liter','bungkus','g','kotak','cup','botol'];
+  if(cat==='TT')return ['bungkus','papan','potong','pcs','g','kg'];
+  if(cat==='PK')return ['g','kg','bungkus','liter','ml','pcs'];
+  if(cat==='BM')return ['g','bungkus','botol','sachet','ml','ruas','batang','lembar'];
+  if(cat==='RK')return ['bungkus','pcs','kotak','potong','toples','lembar'];
+  if(cat==='MN')return ['botol','ml','liter','gelas','kaleng','sachet','galon'];
+  if(cat==='SN')return ['bungkus','pcs','g','kg','toples'];
+  if(cat==='MJ'){
+    if(/ayam goreng|ikan goreng|tempe|tahu|gorengan/.test(n))return ['potong','porsi','pcs','bungkus','ekor'];
+    return ['porsi','bungkus','potong','g'];
+  }
+  if(cat==='FZ')return ['bungkus','pcs','g','kg'];
+  if(cat==='KL')return ['kaleng','g','porsi','pcs','bungkus'];
+  return ['g','kg','pcs','bungkus','buah','potong','butir','ikat','ml','liter','porsi'];
+}
+
+function unitPlaceholder(u){
+  if(u==='g')return '500';
+  if(u==='ml')return '250';
+  if(u==='butir'||u==='lembar')return '6';
+  if(u==='potong'||u==='pcs'||u==='buah'||u==='ikat'||u==='porsi')return '2';
+  return '1';
+}
+
+function unitOptsHTML(name,cat,cur){
+  const rec=getUnitList(name,cat);
+  const recSet=new Set(rec);
+  const rest=ALL_UNITS.filter(u=>!recSet.has(u));
+  if(cur&&!ALL_UNITS.includes(cur))rest.unshift(cur);
+  const opt=u=>`<option value="${esc(u)}" ${cur===u?'selected':''}>${esc(u)}</option>`;
+  return `<optgroup label="Disarankan">${rec.map(opt).join('')}</optgroup><optgroup label="Satuan Lainnya">${rest.map(opt).join('')}</optgroup>`;
+}
+
+function syncUnitUI(autoPick){
+  const rec=getUnitList(F.n,F.c);
+  if(autoPick&&!F.uMan&&!ed){
+    F.u=rec[0]||'g';
+  }
+  const sel=$('fu');
+  if(sel){
+    sel.innerHTML=unitOptsHTML(F.n,F.c,F.u);
+    sel.value=F.u;
+  }
+  const fw=$('fw');
+  if(fw)fw.placeholder=unitPlaceholder(F.u);
+}
+
 function newF(){
-  return{n:'',c:'LN',w:'',u:'g',k:'B',beli:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),loc:0,open:false,estv:3,estu:'hari',man:false,p:null};
+  return{n:'',c:'LN',w:'',u:'g',uMan:false,k:'B',beli:new Date(Date.now()-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),loc:0,open:false,estv:3,estu:'hari',man:false,p:null};
 }
 
 const seg=(arr,cur,fn)=>`<div class="seg-ctrl">${arr.map(([v,l])=>`<button type="button" class="${cur===v?'on':''}" onclick="${fn}(${typeof v==='string'?`'${v}'`:v})">${l}</button>`).join('')}</div>`;
@@ -750,7 +1002,7 @@ function formH(){
   return `
   <div class="page-head">
     <h1>${ed?'Ubah Data Bahan':'Catat Belanjaan Baru'}</h1>
-    <p>Pilih nama bahan dari daftar untuk perkiraan ketahanan otomatis, atau sesuaikan sendiri.</p>
+    <p>Pilih nama bahan dari daftar untuk perkiraan ketahanan dan satuan otomatis, atau sesuaikan sendiri.</p>
   </div>
   <div class="split-2">
     <div class="panel">
@@ -763,7 +1015,7 @@ function formH(){
       <div class="row-2 row-stack field">
         <div>
           <label for="fc">Kategori</label>
-          <select id="fc" class="sel" onchange="F.c=this.value;updPrev()">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${F.c===k?'selected':''}>${CE[k]} ${v}</option>`).join('')}</select>
+          <select id="fc" class="sel" onchange="F.c=this.value;syncUnitUI(true);updPrev()">${Object.entries(CATS).map(([k,v])=>`<option value="${k}" ${F.c===k?'selected':''}>${CE[k]} ${v}</option>`).join('')}</select>
         </div>
         <div>
           <label for="fb">Tanggal & jam beli</label>
@@ -774,11 +1026,11 @@ function formH(){
       <div class="row-2 field">
         <div>
           <label for="fw">Berat / jumlah</label>
-          <input id="fw" class="inp" type="number" inputmode="decimal" value="${esc(F.w)}" oninput="F.w=this.value;updPrev()" placeholder="500">
+          <input id="fw" class="inp" type="number" inputmode="decimal" value="${esc(F.w)}" oninput="F.w=this.value;updPrev()" placeholder="${unitPlaceholder(F.u)}">
         </div>
         <div>
           <label for="fu">Satuan</label>
-          <select id="fu" class="sel" onchange="F.u=this.value;updPrev()">${['g','kg','ml','liter','pcs','butir','ikat','bungkus','porsi'].map(u=>`<option ${F.u===u?'selected':''}>${u}</option>`).join('')}</select>
+          <select id="fu" class="sel" onchange="F.u=this.value;F.uMan=true;const fw=$('fw');if(fw)fw.placeholder=unitPlaceholder(F.u);updPrev()">${unitOptsHTML(F.n,F.c,F.u)}</select>
         </div>
       </div>
 
@@ -824,18 +1076,21 @@ function formH(){
 
 function ac(){
   const v=F.n.trim().toLowerCase(),b=$('acw');
-  if(!v){b.innerHTML='';b.classList.remove('show');F.p=null;F.man=false;upd();return}
+  if(!v){b.innerHTML='';b.classList.remove('show');F.p=null;F.man=false;syncUnitUI(false);upd();return}
   const m=DB.map((p,i)=>[p,i]).filter(([p])=>p.n.toLowerCase().includes(v)).slice(0,8);
   b.innerHTML=m.map(([p,i])=>`<button type="button" class="ac-item" onclick="pick(${i})"><span>${CE[p.c]} ${esc(p.n)}</span><span class="ac-cat">${CATS[p.c]}</span></button>`).join('');
   b.classList.toggle('show',m.length>0);
   F.p=findP(F.n);
+  if(F.p){F.c=F.p.c;const fc=$('fc');if(fc)fc.value=F.c}
   F.man=false;
+  syncUnitUI(true);
   upd();
 }
 
 function pick(i){
   const p=DB[i];
   F.p=p;F.n=p.n;F.c=p.c;F.k=p.k;F.man=false;
+  if(!ed&&!F.uMan){F.u=getUnitList(p.n,p.c)[0]||'g'}
   $('fn').value=p.n;
   $('acw').innerHTML='';
   $('acw').classList.remove('show');
@@ -873,6 +1128,7 @@ function updPrev(){
   const expMs=beliMs&&days>0?beliMs+days*864e5:0;
   const name=F.n.trim()||'Nama bahan';
   const meta=[LOC[F.loc],F.k==='B'?'Basah':'Kering',F.w?`${esc(F.w)} ${esc(F.u)}`:'',F.open?'Sudah dibuka':''].filter(Boolean);
+  const st=getStorageTip(F.n,F.c,F.loc,F.open,F.k);
   box.innerHTML=`
   <div class="item-card" style="cursor:default;transform:none;box-shadow:none">
     <div class="ic-head">
@@ -892,7 +1148,8 @@ function updPrev(){
     <div><span>Lokasi</span><strong>${LOC[F.loc]}</strong></div>
     <div><span>Durasi estimasi</span><strong class="num">${F.estv||0} ${F.estu}</strong></div>
     <div><span>Perkiraan batas</span><strong>${expMs?fd(expMs):'—'}</strong></div>
-  </div>`;
+  </div>
+  <div class="hint-box${st.warn?' warn':''}" style="margin-top:12px"><strong>Tips Menyimpan:</strong> ${esc(st.text)}</div>`;
 }
 
 function submitF(){
@@ -911,6 +1168,7 @@ function detail(id){
   if(!i)return;
   const r=i.exp-Date.now();
   const meta=[LOC[i.loc],CATS[i.c],i.k==='B'?'Basah':'Kering',i.w?`${esc(i.w)} ${esc(i.u)}`:''].filter(Boolean);
+  const st=getStorageTip(i.n,i.c,i.loc,i.open,i.k);
   $('shc').innerHTML=`
   <div class="sheet-head">
     <div class="ic-em" aria-hidden="true">${CE[i.c]||'📦'}</div>
@@ -924,6 +1182,7 @@ function detail(id){
     <div><span>Perkiraan rusak</span><strong>${fd(i.exp)}</strong></div>
     <div><span>Status</span><strong class="num">${stateLbl(r)} · ${rem(r)}</strong></div>
   </div>
+  <div class="hint-box${st.warn?' warn':''}" style="margin:0 0 14px"><strong>Tips Menyimpan:</strong> ${esc(st.text)}</div>
   <div class="btn-stack" style="margin-top:0">
     ${[0,1,2].filter(l=>l!==i.loc).map(l=>`<button type="button" class="btn sec" onclick="mv(${id},${l})">Pindahkan ke ${LOC[l]}</button>`).join('')}
     <button type="button" class="btn sec" onclick="editI(${id})">Ubah Data</button>
@@ -962,7 +1221,7 @@ function mv(id,l){
 function editI(id){
   const i=S.items.find(x=>x.id===id),d=(i.exp-i.beli)/864e5;
   ed=id;
-  F={n:i.n,c:i.c,w:i.w,u:i.u,k:i.k,beli:new Date(i.beli-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),loc:i.loc,open:i.open,estv:d<1?Math.max(1,Math.round(d*24)):Math.round(d*10)/10,estu:d<1?'jam':'hari',man:true,p:findP(i.n)};
+  F={n:i.n,c:i.c,w:i.w,u:i.u,uMan:true,k:i.k,beli:new Date(i.beli-new Date().getTimezoneOffset()*6e4).toISOString().slice(0,16),loc:i.loc,open:i.open,estv:d<1?Math.max(1,Math.round(d*24)):Math.round(d*10)/10,estu:d<1?'jam':'hari',man:true,p:findP(i.n)};
   cl();tab='tambah';nav();draw();
 }
 

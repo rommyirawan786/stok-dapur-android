@@ -254,6 +254,11 @@ button{cursor:pointer}
 .recipe-sec{margin-bottom:14px}
 .recipe-sec h3{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 8px}
 .recipe-ul,.recipe-ol{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--text);line-height:1.5}
+.ing-rem{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);font-weight:500;margin-left:6px;white-space:nowrap}
+.ing-rem.urg{color:var(--urgent)}
+.ing-rem.soon{color:var(--soon)}
+.prio-sub-lbl{font-size:12px;font-weight:700;color:var(--muted);margin:10px 0 6px;display:block}
+.prio-btn .prio-rem.fresh{color:var(--muted)}
 .skel-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;display:flex;flex-direction:column;gap:10px}
 .skel-line{height:14px;border-radius:8px;background:var(--surface-muted);animation:pulseBg 1.4s ease-in-out infinite}
 @keyframes pulseBg{0%,100%{opacity:.55}50%{opacity:1}}
@@ -1061,20 +1066,90 @@ const RECIPES=[
   {title:'Overnight Oats / Puding Chia Buah & Yoghurt',style:'Cepat <= 20 mnt',prepMinutes:8,servings:'1-2 porsi',difficulty:'Mudah',keys:['oatmeal','susu','yoghurt','pisang','stroberi','mangga','apel','madu'],summary:'Sarapan dingin tanpa masak untuk menghabiskan yoghurt, susu, dan potongan buah.',otherIngredients:['5 sdm oatmeal','150 ml susu cair & 2 sdm yoghurt','1 sdt madu atau selai'],steps:['Campur oatmeal, susu cair, yoghurt, dan madu dalam toples atau mangkuk bertutup.','Aduk rata lalu simpan di kulkas minimal 2 jam atau semalaman hingga mengental lembut.','Tambahkan potongan buah segar di atasnya sesaat sebelum dinikmati.'],wasteSavingTip:'Yoghurt dan susu yang mendekati batas simpan paling nikmat dipadukan dengan oatmeal dan buah asam manis.'},
   {title:'Salad / Es Buah Segar Jeruk Nipis & Madu',style:'Cepat <= 20 mnt',prepMinutes:10,servings:'2-3 porsi',difficulty:'Mudah',keys:['apel','pir','melon','semangka','pepaya','mangga','anggur','buah naga','kiwi','stroberi','jeruk','nanas','jambu','salak','rambutan','yoghurt','madu'],summary:'Cara segar menghabiskan aneka potongan buah di kulkas menjadi hidangan penutup sehat.',otherIngredients:['1 sdm madu atau sirup','1/2 buah perasan jeruk nipis / lemon','Yoghurt atau es batu (opsional)'],steps:['Cuci bersih dan potong dadu semua buah segar yang tersedia.','Campurkan dalam mangkuk saji, lalu beri perasan jeruk nipis agar warna buah tidak cepat cokelat.','Tambahkan madu atau yoghurt sesuai selera, aduk perlahan.','Sajikan dingin langsung dari kulkas.'],wasteSavingTip:'Buah yang sudah dikupas dan dipotong sebaiknya dikonsumsi dalam 1-2 hari agar nutrisinya terjaga.'},
   {title:'Bubur Kacang Hijau Santan Gula Merah',style:'Berkuah',prepMinutes:35,servings:'4 porsi',difficulty:'Mudah',keys:['kacang hijau','santan','gula merah','jahe','beras ketan'],summary:'Hidangan hangat manis gurih untuk mengolah stok kacang hijau dan santan sebelum asam.',otherIngredients:['150 g gula merah, 2 sdm gula pasir, 1/4 sdt garam','2 cm jahe memarkan & 1 lembar daun pandan','1 liter air'],steps:['Cuci bersih kacang hijau lalu rendam 1 jam (atau rebus metode 5-30-7 agar hemat gas).','Rebus kacang hijau bersama jahe dan daun pandan hingga pecah dan empuk.','Masukkan gula merah dan gula pasir, aduk sampai larut.','Tuang santan dan garam, aduk perlahan hingga mendidih merata lalu sajikan.'],wasteSavingTip:'Santan sisa kemasan sebaiknya ikut direbus dalam bubur agar tidak terbuang di kulkas.'},
+  {title:'Bumbu Kacang Serbaguna (Sate / Pecel / Gado-Gado)',style:'Cepat <= 20 mnt',prepMinutes:18,servings:'4 porsi',difficulty:'Mudah',keys:['kacang tanah','gula merah','cabai','asam jawa','kecap'],summary:'Saus kacang tanah gurih manis pedas yang serbaguna untuk sate, gado-gado, pecel, tahu, atau tempe.',otherIngredients:['4 bawang putih, 4 cabai merah/rawit, 1 ruas kencur (opsional)','50 g gula merah, 1 sdt air asam jawa, 2 sdm kecap manis','150 ml air hangat, garam, dan minyak untuk menggoreng'],steps:['Goreng kacang tanah dengan api sedang sambil diaduk agar matang merata dan tidak gosong; tiriskan.','Goreng bawang putih dan cabai sebentar sampai layu, lalu haluskan bersama kacang tanah.','Pindahkan ke wajan, tambahkan air hangat, gula merah, air asam jawa, kecap manis, dan garam.','Masak sebentar hingga mengental dan berminyak di permukaan.'],wasteSavingTip:'Bumbu kacang tanah kering (sebelum diberi air) tahan disimpan 2 minggu dalam wadah tertutup di kulkas.'},
+  {title:'Peyek Kacang Tanah Renyah',style:'Tumis / Goreng',prepMinutes:25,servings:'4-5 porsi',difficulty:'Sedang',keys:['kacang tanah','tepung beras','kemiri','kencur','daun jeruk','ketumbar'],summary:'Rempeyek tipis renyah bertabur kacang tanah untuk lauk pendamping nasi atau camilan.',otherIngredients:['150 g tepung beras + 1 sdm tepung tapioka/sagu','3 bawang putih, 2 kemiri, 1 cm kencur, 1 sdt ketumbar, haluskan','5 lembar daun jeruk iris halus, 250 ml air (atau santan encer), dan garam'],steps:['Cincang kasar atau belah dua kacang tanah agar cepat matang dan menempel rata di adonan.','Campur tepung beras, tapioka, bumbu halus, irisan daun jeruk, garam, dan air hingga menjadi adonan encer.','Ambil 1 sendok sayur adonan, taburi kacang tanah, lalu tuang tipis di pinggir wajan berisi minyak panas.','Siram-siram minyak hingga lepas, goreng sampai kuning garing kecokelatan dan tiriskan.'],wasteSavingTip:'Simpan peyek dalam toples kedap udara setelah benar-benar dingin agar awet renyah berminggu-minggu.'},
+  {title:'Sambal Goreng Kacang Tanah & Teri / Tempe',style:'Tumis / Goreng',prepMinutes:20,servings:'4 porsi',difficulty:'Mudah',keys:['kacang tanah','teri','tempe','cabai','asam jawa','gula merah'],summary:'Lauk kering pedas manis awet simpan dari kacang tanah goreng, teri, atau tempe iris tipis.',otherIngredients:['5 bawang merah, 3 bawang putih, 6 cabai merah, haluskan','2 lembar daun salam, 2 cm lengkuas, 1 sdm air asam jawa','2 sdm gula merah/pasir, garam, dan minyak goreng'],steps:['Goreng kacang tanah hingga matang renyah; goreng pula teri atau tempe iris korek api sampai garing, sisihkan.','Tumis bumbu halus, daun salam, dan lengkuas sampai benar-benar matang dan harum.','Masukkan air asam jawa, gula, dan garam; masak dengan api kecil hingga berbuih dan agak lengket (karamel).','Matikan api, tunggu uap panas berkurang, lalu masukkan kacang tanah serta teri/tempe; aduk cepat hingga terbalut rata.'],wasteSavingTip:'Mendinginkan bumbu karamel sejenak sebelum mencampur kacang menjaga tekstur kacang tetap garing.'},
+  {title:'Kacang Tanah Goreng Bawang Renyah',style:'Cepat <= 20 mnt',prepMinutes:15,servings:'3-4 porsi',difficulty:'Mudah',keys:['kacang tanah','bawang putih','garam','daun jeruk'],summary:'Camilan kacang bawang gurih harum yang mudah dibuat di rumah dari stok kacang tanah.',otherIngredients:['5 siung bawang putih (separuh iris tipis, separuh haluskan)','200 ml air panas, 1 sdt garam, dan minyak goreng','2 lembar daun jeruk (opsional)'],steps:['Rendam kacang tanah kupas dengan air panas, bawang putih halus, dan garam selama 15 menit lalu tiriskan hingga kering.','Goreng irisan bawang putih dan daun jeruk hingga kuning keemasan, angkat dan sisihkan.','Goreng kacang tanah dengan api sedang-kecil sambil terus diaduk hingga kuning keemasan.','Angkat, tiriskan di atas tisu, lalu campur dengan bawang putih goreng dan sejumput garam selagi hangat.'],wasteSavingTip:'Angkat kacang saat warnanya kuning muda karena panas sisa akan terus mematangkan kacang.'},
+  {title:'Sup Kacang Merah Hangat (Brenebon)',style:'Berkuah',prepMinutes:40,servings:'4 porsi',difficulty:'Mudah',keys:['kacang merah','wortel','kentang','daging sapi','ayam','daun bawang','seledri','tomat'],summary:'Sup kaya protein beraroma pala dan cengkeh untuk mengolah kacang merah dengan wortel dan daging.',otherIngredients:['4 bawang merah, 3 bawang putih, 1/4 sdt pala bubuk, 2 cengkeh (opsional)','1 liter air atau kaldu','Garam, lada, dan kaldu bubuk secukupnya'],steps:['Cuci bersih kacang merah lalu rendam minimal 2 jam (atau semalaman) agar cepat empuk saat direbus.','Rebus kacang merah bersama potongan daging/ayam jika ada hingga mulai empuk.','Tumis bawang merah, bawang putih, dan pala hingga wangi lalu masukkan ke panci sup bersama wortel dan kentang.','Masak hingga semua empuk, bumbui garam dan lada, lalu taburi tomat, daun bawang, dan seledri.'],wasteSavingTip:'Rebus kacang merah sekaligus banyak lalu bekukan per porsi untuk memasak sup lebih cepat lain waktu.'},
+  {title:'Bubur Kacang Merah Santan Gula Merah',style:'Berkuah',prepMinutes:40,servings:'4 porsi',difficulty:'Mudah',keys:['kacang merah','santan','gula merah','jahe'],summary:'Hidangan penutup manis hangat yang lembut dan mengenyangkan dari stok kacang merah.',otherIngredients:['150 g gula merah, 2 sdm gula pasir, 1/4 sdt garam','2 cm jahe memar & 1 lembar daun pandan','200 ml santan + 1 liter air'],steps:['Rendam kacang merah minimal 2 jam atau semalaman lalu tiriskan.','Rebus kacang merah bersama jahe dan daun pandan hingga benar-benar empuk.','Masukkan gula merah dan gula pasir, aduk hingga larut dan kuah sedikit mengental.','Tuang santan dan sejumput garam, aduk perlahan hingga mendidih rata, lalu sajikan.'],wasteSavingTip:'Menambahkan sedikit larutan tepung maizena/tapioka membuat kuah bubur lebih lembut dan tidak encer.'},
   {title:'Nugget & Kentang Goreng Tumis Mentega Bawang',style:'Cepat <= 20 mnt',prepMinutes:15,servings:'2 porsi',difficulty:'Mudah',keys:['nugget','kentang goreng','sosis beku','dimsum','mentega','margarin','kecap'],summary:'Naik level dari sekadar goreng biasa menjadi lauk tumis mentega yang harum.',otherIngredients:['1 sdm mentega atau margarin','2 siung bawang putih, cincang','1 sdm kecap manis & 1 sdm saus tiram'],steps:['Goreng atau air-fry nugget/kentang hingga matang renyah.','Lelehkan mentega di wajan, tumis bawang putih hingga wangi.','Masukkan kecap manis dan saus tiram, aduk cepat hingga berbusa.','Masukkan nugget/gorengan, aduk sebentar agar bumbu terbalut rata, lalu sajikan hangat.'],wasteSavingTip:'Pastikan kemasan makanan beku selalu ditutup klip rapat agar tidak terkena freezer burn.'},
   {title:'Sup Dimsum / Siomay Kuah Kaldu Hangat',style:'Berkuah',prepMinutes:12,servings:'2 porsi',difficulty:'Mudah',keys:['dimsum','siomay','bakso','sawi','pakcoy','daun bawang','sayur beku'],summary:'Cara segar menikmati dimsum atau bakso beku dengan kuah bawang putih hangat.',otherIngredients:['2 siung bawang putih, cincang & tumis','600 ml air, 1 sdt minyak wijen, garam, dan lada','1 sdm saus sambal atau kecap asin untuk cocolan'],steps:['Tumis bawang putih hingga harum keemasan di panci, tuang air dan didihkan.','Masukkan dimsum/siomay beku dan masak dengan api sedang 5-6 menit sampai bagian tengah panas matang.','Tambahkan sawi/pakcoy atau sayur beku, bumbui garam, lada, dan kaldu.','Matikan api, teteskan minyak wijen dan taburi irisan daun bawang.'],wasteSavingTip:'Jangan mencairkan dimsum di suhu ruang terlalu lama; langsung kukus atau rebus dari kondisi beku.'},
   {title:'Sarden / Tuna Kaleng Tumis Pedas Kemangi',style:'Cepat <= 20 mnt',prepMinutes:10,servings:'2 porsi',difficulty:'Mudah',keys:['sarden','tuna','kaleng','cabai','tomat','daun kemangi','bawang'],summary:'Memasak ulang ikan kaleng dengan bumbu segar agar rasanya lebih nikmat dan aromatik.',otherIngredients:['4 bawang merah, 2 bawang putih, & 4 cabai rawit, iris','1 buah tomat, potong kecil','1 genggam daun kemangi (opsional)'],steps:['Tumis irisan bawang merah, bawang putih, cabai, dan tomat hingga harum dan layu.','Tuang ikan kaleng beserta sausnya, tambahkan 3 sdm air dan aduk perlahan agar ikan tidak hancur.','Masak 3-4 menit sampai mendidih dan saus mengental.','Masukkan daun kemangi sesaat sebelum api dimatikan.'],wasteSavingTip:'Jika isi kaleng tidak langsung habis, segera pindahkan sisanya ke wadah kaca/plastik bertutup di kulkas.'},
   {title:'Orak-Arik / Dadar Kornet Telur & Bawang',style:'Cepat <= 20 mnt',prepMinutes:10,servings:'2 porsi',difficulty:'Mudah',keys:['kornet','telur','kentang','daun bawang','bawang merah','roti'],summary:'Menu darurat paling praktis dan disukai semua umur dari kornet dan telur.',otherIngredients:['3 bawang merah, 2 bawang putih, & 2 cabai rawit, iris','1 batang daun bawang, iris','1/4 sdt lada & 1 sdm minyak goreng'],steps:['Tumis bawang merah, bawang putih, dan cabai sampai wangi.','Masukkan kornet sapi, aduk hingga harum kecokelatan (sekitar 2 menit).','Tuang kocokan telur berbumbu lada dan irisan daun bawang; masak sebagai dadar atau orak-arik sesuai selera.','Sajikan hangat dengan nasi putih atau isian roti tawar.'],wasteSavingTip:'Kornet kaleng yang sudah dibuka hanya bertahan 2-3 hari di kulkas dalam wadah tertutup.'}
 ];
 
+const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const normIngName=s=>String(s||'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/\s+/g,' ').trim();
+const GENERIC_EXCLUSIONS={
+  ikan:/\b(ikan\s+asin|ikan\s+goreng|kaleng|teri)\b/,
+  ayam:/\b(ayam\s+goreng|ayam\s+bakar|hati|ampela|mie\s+ayam)\b/,
+  bawang:/\b(daun\s+bawang)\b/,
+  tomat:/\b(saus\s+tomat)\b/,
+  cabai:/\b(saus\s+sambal|sambal\s+botolan)\b/,
+  singkong:/\b(daun\s+singkong)\b/,
+  jeruk:/\b(jeruk\s+nipis|daun\s+jeruk)\b/,
+  kentang:/\b(kentang\s+goreng)\b/,
+  susu:/\b(susu\s+bubuk|kental\s+manis)\b/,
+  gula:/\b(gula\s+merah|aren)\b/,
+  jamur:/\b(kaleng)\b/,
+  nasi:/\b(nasi\s+goreng)\b/,
+  tempe:/\b(tempe\s*\/\s*tahu\s+goreng|tahu\s+goreng)\b/,
+  tahu:/\b(tempe\s*\/\s*tahu\s+goreng|tahu\s+goreng)\b/,
+  telur:/\b(telur\s+bebek|asin|telur\s+rebus|dadar)\b/,
+  bihun:/\b(goreng\s+matang)\b/,
+  mie:/\b(mie\s+ayam|mi\s*\/\s*bihun\s+goreng)\b/,
+  bakso:/\b(mie\s+ayam\s+matang)\b/,
+  kelapa:/\b(kelapa\s+muda)\b/,
+  tepung:/\b(tapioka|sagu|maizena)\b/,
+  beras:/\b(beras\s+ketan|tepung\s+beras)\b/,
+  lada:/\b(lada\s+hitam)\b/,
+  kecap:/\b(kecap\s+asin)\b/,
+  cumi:/\b(cumi\s+asin)\b/,
+  pisang:/\b(kue)\b/,
+  sosis:/\b(sosis\s+beku)\b/
+};
+const EXTRA_MATCH_BLOCK=new Set(['air','es','daun','bumbu','kaleng','minyak','saus','sambal','ikan','ayam','daging','kacang','gula','tepung','beras','telur','susu','roti','kue','sayur','buah']);
+
 function matchKeyword(itemName,key){
-  const n=itemName.toLowerCase().trim();
-  const k=key.toLowerCase().trim();
-  const escRe=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+  const n=normIngName(itemName);
+  const k=normIngName(key);
+  if(!n||!k)return false;
+  if(GENERIC_EXCLUSIONS[k]&&GENERIC_EXCLUSIONS[k].test(n))return false;
   if(new RegExp('(?:^|\\b)'+escRe(k)+'(?:$|\\b)').test(n))return true;
-  const skip=new Set(['ikan','buah','daun','kue','saus','air','susu','daging','telur','sayur']);
-  const first=n.split(/[\s/,()]+/).find(w=>w.length>=3&&!skip.has(w));
-  return Boolean(first&&new RegExp('(?:^|\\b)'+escRe(first)+'(?:$|\\b)').test(k));
+  if(k==='kacang tanah'||k==='kacang panjang'||k==='kacang hijau'||k==='kacang merah'||k==='kacang kedelai')return false;
+  if(k==='gula pasir'&&n==='gula')return true;
+  if(k==='lada'&&/\bmerica\b/.test(n))return true;
+  if(k==='merica'&&/\blada\b/.test(n))return true;
+  if(k==='mie'&&/\bmi\b/.test(n)&&!/\bmi\s*\/\s*bihun\s+goreng\b/.test(n))return true;
+  return false;
+}
+
+function itemMatchesOtherText(item,otherTexts){
+  if(!Array.isArray(otherTexts)||!otherTexts.length)return false;
+  const joined=otherTexts.join(' , ').toLowerCase();
+  const n=normIngName(item.n);
+  if(!n)return false;
+  const alts=n.split(/\s*\/\s*/).map(x=>x.trim()).filter(Boolean);
+  for(const alt of alts){
+    if(alt.length<3)continue;
+    if(EXTRA_MATCH_BLOCK.has(alt))continue;
+    if(alt==='bawang merah'||alt==='bawang putih'||alt==='bawang bombay'||alt==='daun bawang'||alt==='daun salam'||alt==='daun jeruk'||alt==='daun kemangi'||alt==='gula merah'||alt==='gula pasir'||alt==='kecap manis'||alt==='kecap asin'||alt==='saus tiram'||alt==='saus sambal'||alt==='saus tomat'||alt==='minyak goreng'||alt==='asam jawa'||alt==='jeruk nipis'||alt==='tepung terigu'||alt==='tepung beras'||alt==='tepung tapioka'||alt==='kaldu bubuk'||alt==='kacang tanah'||alt==='kacang panjang'||alt==='kacang hijau'||alt==='kacang merah'||alt==='susu uht'||alt==='susu segar'||alt==='susu kental manis'||alt==='kelapa parut'||alt==='cabai merah'||alt==='cabai rawit'){
+      if(new RegExp('(?:^|\\b)'+escRe(alt)+'(?:$|\\b)').test(joined))return true;
+      continue;
+    }
+    if(alt==='garam'||alt==='lada'||alt==='merica'||alt==='jahe'||alt==='kunyit'||alt==='lengkuas'||alt==='kencur'||alt==='serai'||alt==='kemiri'||alt==='terasi'||alt==='ketumbar'||alt==='cuka'||alt==='madu'||alt==='maizena'||alt==='santan'||alt==='mentega'||alt==='margarin'||alt==='keju'||alt==='mayones'||alt==='selai'||alt==='yoghurt'||alt==='tomat'||alt==='wortel'||alt==='kentang'||alt==='timun'||alt==='terong'||alt==='kol'||alt==='kubis'||alt==='tauge'||alt==='jamur'||alt==='buncis'||alt==='bayam'||alt==='kangkung'||alt==='sawi'||alt==='pakcoy'||alt==='brokoli'||alt==='tahu'||alt==='tempe'||alt==='seledri'||alt==='jagung'){
+      if(alt==='tomat'&&/saus\s+tomat/.test(joined)&&!/\btomat\b/.test(joined.replace(/saus\s+tomat/g,'')))continue;
+      if(alt==='santan'&&!/\bsantan\b/.test(joined))continue;
+      if(new RegExp('(?:^|\\b)'+escRe(alt)+'(?:$|\\b)').test(joined))return true;
+    }
+  }
+  if(/\bgula pasir\b/.test(n)&&/\bgula\b/.test(joined.replace(/gula\s+merah/g,'')))return true;
+  if(/\bgaram\b/.test(n)&&/\bgaram\b/.test(joined))return true;
+  if(/\b(merica|lada)\b/.test(n)&&/\b(merica|lada)\b/.test(joined))return true;
+  if(/\bsantan\b/.test(n)&&/\bsantan\b/.test(joined))return true;
+  if(/\bcabai\b/.test(n)&&/\bcabai\b/.test(joined))return true;
+  if(/\btelur ayam\b/.test(n)&&/\btelur\b/.test(joined.replace(/telur\s+(puyuh|asin|bebek)/g,'')))return true;
+  return false;
 }
 
 function makeDynamicRecipe(items,pref,variant=0){
@@ -1160,17 +1235,47 @@ function makeDynamicRecipe(items,pref,variant=0){
   };
 }
 
+function attachDynamicMatches(rec,mainItems,allItems){
+  const mainIds=new Set(mainItems.map(i=>i.id));
+  const extraItems=allItems.filter(it=>!mainIds.has(it.id)&&itemMatchesOtherText(it,rec.otherIngredients));
+  return {
+    ...rec,
+    matchedMainItems:mainItems.slice().sort((a,b)=>a.exp-b.exp),
+    matchedExtraItems:extraItems.slice().sort((a,b)=>a.exp-b.exp),
+    matchedMainIds:mainItems.map(i=>i.id),
+    priorityIngredientsUsed:mainItems.map(i=>i.n)
+  };
+}
+
+const SEASONING_KEYS=new Set(['bawang','bawang merah','bawang putih','bawang bombay','cabai','tomat','kecap','terasi','garam','gula merah','gula pasir','gula','asam jawa','jeruk nipis','daun jeruk','daun salam','daun kemangi','daun bawang','seledri','serai','jahe','kunyit','lengkuas','kencur','ketumbar','kemiri','cuka','madu','mentega','margarin','mayones','selai','tepung','tepung beras','tepung terigu','maizena','santan']);
+
 function buildLocalRecipes(priorityItems,otherItems,pref,limit=9){
   const n=Date.now();
+  const allItems=[...priorityItems,...otherItems];
   const scored=[];
   const seenTitles=new Set();
 
   RECIPES.forEach((rec,idx)=>{
-    const matchedPrio=priorityItems.filter(it=>rec.keys.some(k=>matchKeyword(it.n,k)));
-    const matchedOther=otherItems.filter(it=>rec.keys.some(k=>matchKeyword(it.n,k)));
-    if(!matchedPrio.length&&!matchedOther.length)return;
+    const matchedPrioCore=priorityItems.filter(it=>rec.keys.some(k=>!SEASONING_KEYS.has(k)&&matchKeyword(it.n,k)));
+    const matchedPrioAll=priorityItems.filter(it=>rec.keys.some(k=>matchKeyword(it.n,k)));
+    const matchedOtherCore=otherItems.filter(it=>rec.keys.some(k=>!SEASONING_KEYS.has(k)&&matchKeyword(it.n,k)));
+    const matchedOtherAll=otherItems.filter(it=>rec.keys.some(k=>matchKeyword(it.n,k)));
+    if(!matchedPrioCore.length&&!matchedOtherCore.length&&!matchedPrioAll.length)return;
+    const hasCoreMatch=matchedPrioCore.length>0||matchedOtherCore.length>0;
+    const onlySeasoningPrio=priorityItems.every(it=>rec.keys.some(k=>SEASONING_KEYS.has(k)&&matchKeyword(it.n,k)));
+    if(!hasCoreMatch&&!onlySeasoningPrio)return;
 
-    const urgency=matchedPrio.reduce((acc,it)=>{
+    const mainPool=[...matchedPrioAll,...matchedOtherAll];
+    const seenIds=new Set();
+    const mainItems=[];
+    mainPool.forEach(it=>{if(!seenIds.has(it.id)){seenIds.add(it.id);mainItems.push(it)}});
+    mainItems.sort((a,b)=>a.exp-b.exp);
+
+    const matchedExtras=allItems
+      .filter(it=>!seenIds.has(it.id)&&itemMatchesOtherText(it,rec.otherIngredients))
+      .sort((a,b)=>a.exp-b.exp);
+
+    const urgency=matchedPrioCore.reduce((acc,it)=>{
       const hrsLeft=Math.max(1,(it.exp-n)/36e5);
       return acc+Math.min(50,Math.round(120/hrsLeft));
     },0);
@@ -1179,32 +1284,39 @@ function buildLocalRecipes(priorityItems,otherItems,pref,limit=9){
     else if(pref==='Berkuah')prefBonus=rec.style==='Berkuah'?70:-20;
     else if(pref==='Tumis / Goreng')prefBonus=rec.style==='Tumis / Goreng'?70:-20;
 
-    const score=(matchedPrio.length*120)+urgency+(matchedOther.length*35)+prefBonus-idx*0.01;
-    const used=[...matchedPrio,...matchedOther].slice(0,5).map(i=>i.n);
+    const score=(matchedPrioCore.length*150)+(matchedPrioAll.length*40)+urgency+(matchedOtherCore.length*65)+(matchedOtherAll.length*12)+(matchedExtras.length*8)+prefBonus-idx*0.01;
     scored.push({
       score,
-      recipe:{...rec,priorityIngredientsUsed:used}
+      hasCore:hasCoreMatch,
+      recipe:{
+        ...rec,
+        matchedMainItems:mainItems,
+        matchedExtraItems:matchedExtras,
+        matchedMainIds:mainItems.map(i=>i.id),
+        priorityIngredientsUsed:mainItems.map(i=>i.n)
+      }
     });
     seenTitles.add(rec.title);
   });
 
-  scored.sort((a,b)=>b.score-a.score);
-  const allOut=scored.map(x=>x.recipe);
+  const filteredScored=scored.some(x=>x.hasCore)?scored.filter(x=>x.hasCore):scored;
+  filteredScored.sort((a,b)=>b.score-a.score);
+  const allOut=filteredScored.map(x=>x.recipe);
 
-  const usedNames=new Set(allOut.flatMap(r=>r.priorityIngredientsUsed));
-  const uncovered=priorityItems.filter(it=>!usedNames.has(it.n));
+  const usedMainIds=new Set(allOut.flatMap(r=>r.matchedMainIds||[]));
+  const uncovered=priorityItems.filter(it=>!usedMainIds.has(it.id));
 
   if(uncovered.length){
-    const dyn=makeDynamicRecipe(uncovered.slice(0,3),pref,0);
+    const sub=uncovered.slice(0,3);
+    const dyn=attachDynamicMatches(makeDynamicRecipe(sub,pref,0),sub,allItems);
     if(!seenTitles.has(dyn.title)){allOut.unshift(dyn);seenTitles.add(dyn.title);}
   }
 
-  // Pastikan selalu ada variasi minimal 6 menu bila stok sedikit
   let v=0;
-  while(allOut.length<6&&priorityItems.length&&v<4){
+  while(allOut.length<4&&priorityItems.length&&v<4){
     const start=v%priorityItems.length;
     const subset=[priorityItems[start],...priorityItems.filter((_,idx)=>idx!==start)].slice(0,2);
-    const dyn=makeDynamicRecipe(subset,pref,v);
+    const dyn=attachDynamicMatches(makeDynamicRecipe(subset,pref,v),subset,allItems);
     if(!seenTitles.has(dyn.title)){
       allOut.push(dyn);
       seenTitles.add(dyn.title);
@@ -1296,20 +1408,30 @@ function resepH(){
   </div>
 
   <section class="panel">
-    <h2 class="panel-title">Bahan Prioritas (Paling Cepat Rusak)</h2>
-    <p class="panel-sub">Ketuk bahan untuk memilih atau mengganti fokus masakan hari ini. Resep langsung menyesuaikan.</p>
+    <h2 class="panel-title">Bahan dari Stok Anda</h2>
+    <p class="panel-sub">Ketuk bahan untuk diprioritaskan. Semua stok yang belum kedaluwarsa—termasuk yang masih lama—otomatis ikut dicocokkan ke dalam resep.</p>
     ${expiredCount?`<div class="hint-box warn" style="margin-bottom:12px">${expiredCount} bahan sudah melewati perkiraan masa simpan dan tidak dimasukkan ke saran masakan.</div>`:''}
-    <div class="prio-list">
-      ${candidates.slice(0,12).map(i=>{
+    ${(()=>{
+      const urgentList=candidates.filter(i=>i.exp-n<=3*864e5);
+      const freshList=candidates.filter(i=>i.exp-n>3*864e5);
+      const chip=i=>{
         const r=i.exp-n;
         const active=sel.has(i.id);
+        const isFresh=r>3*864e5;
         return `<button type="button" class="prio-btn ${active?'on':''}" onclick="toggleRecipeIng(${i.id})">
           <span aria-hidden="true">${CE[i.c]||'📦'}</span>
           <span>${esc(i.n)}</span>
-          <span class="prio-rem">${rem(r)}</span>
+          <span class="prio-rem ${isFresh?'fresh':''}">${rem(r)}</span>
         </button>`;
-      }).join('')}
-    </div>
+      };
+      if(urgentList.length&&freshList.length){
+        return `<span class="prio-sub-lbl">Paling Cepat Rusak (&le; 3 hari)</span>
+        <div class="prio-list" style="margin-top:0">${urgentList.map(chip).join('')}</div>
+        <span class="prio-sub-lbl">Stok Masih Lama (&gt; 3 hari)</span>
+        <div class="prio-list" style="margin-top:0">${freshList.map(chip).join('')}</div>`;
+      }
+      return `<div class="prio-list">${candidates.map(chip).join('')}</div>`;
+    })()}
 
     <div class="field">
       <label>Gaya masakan</label>
@@ -1323,7 +1445,11 @@ function resepH(){
 
   <div class="recipe-grid">
     ${R.list.map((r,idx)=>{
-      const used=Array.isArray(r.priorityIngredientsUsed)?r.priorityIngredientsUsed:[];
+      const mainItems=Array.isArray(r.matchedMainItems)?r.matchedMainItems:[];
+      const extraItems=Array.isArray(r.matchedExtraItems)?r.matchedExtraItems:[];
+      const mainNames=mainItems.map(i=>i.n);
+      const shown=mainNames.slice(0,4).join(', ')+(mainNames.length>4?` +${mainNames.length-4}`:'');
+      const extraTxt=extraItems.length?` (+${extraItems.length} bumbu di stok)`:'';
       return `
       <article class="recipe-card" role="button" tabindex="0" onclick="openRecipe(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openRecipe(${idx})}">
         <div>
@@ -1338,7 +1464,7 @@ function resepH(){
           <p class="recipe-sum">${esc(r.summary)}</p>
         </div>
         <div class="recipe-prio">
-          <span>Pakai: ${esc(used.join(', ')||'Bahan prioritas')}</span>
+          <span>Pakai: ${esc((shown||'Bahan stok')+extraTxt)}</span>
           <span class="recipe-link">Lihat resep &rarr;</span>
         </div>
       </article>`;
@@ -1351,16 +1477,73 @@ function resepH(){
   </div>`:''}`;
 }
 
+const TITLE_ING_PHRASES=[
+  'kacang panjang','kacang tanah','kacang hijau','kacang merah','kacang kedelai',
+  'daun singkong','daun kemangi','daun bawang','daun jeruk','daun salam',
+  'labu siam','labu kuning','kembang kol','sayur beku',
+  'daging sapi','daging giling','daging kambing',
+  'telur puyuh','telur asin','ikan asin','cumi asin','kentang goreng',
+  'bawang bombay','bawang putih','bawang merah','jeruk nipis','gula merah','sosis beku',
+  'bayam','kangkung','pakcoy','sawi','brokoli','wortel','jagung','tauge','jamur','kol',
+  'pare','teri','tempe','tahu','buncis','terong','timun','tomat','seledri',
+  'ayam','kentang','hati','ampela','iga','sosis','bakso',
+  'tongkol','pindang','tuna','lele','nila','gurame','ikan','udang','cumi',
+  'telur','oncom','nasi','bihun','soun','mie','makaroni','pasta',
+  'singkong','ubi','pisang','nanas','roti','keju','susu','yoghurt','oatmeal',
+  'santan','nugget','dimsum','siomay','sarden','kornet','mentega','terasi','ketumbar','kecap','cabai'
+];
+
+const ING_DISPLAY_LBL={
+  'kacang panjang':'Kacang panjang','kacang tanah':'Kacang tanah','kacang hijau':'Kacang hijau','kacang merah':'Kacang merah','kacang kedelai':'Kacang kedelai',
+  'daun singkong':'Daun singkong','daun kemangi':'Daun kemangi','daun bawang':'Daun bawang','daun jeruk':'Daun jeruk','daun salam':'Daun salam',
+  'labu siam':'Labu siam','labu kuning':'Labu kuning','kembang kol':'Kembang kol','sayur beku':'Sayur beku',
+  'daging sapi':'Daging sapi','daging giling':'Daging giling','daging kambing':'Daging kambing',
+  'telur puyuh':'Telur puyuh','telur asin':'Telur asin','ikan asin':'Ikan asin','cumi asin':'Cumi asin','kentang goreng':'Kentang goreng',
+  'bawang bombay':'Bawang bombay','bawang putih':'Bawang putih','bawang merah':'Bawang merah','jeruk nipis':'Jeruk nipis','gula merah':'Gula merah','sosis beku':'Sosis beku',
+  'mie':'Mie','santan':'Santan','teri':'Teri kering','ati':'Hati / ampela'
+};
+
+function getMissingRecipeIngredients(rec,matchedAllItems){
+  let scan=normIngName(rec.title||'');
+  // Strip parenthetical alternatives/english names like (Mac & Cheese), (Egg Drop Soup), (Sate / Pecel / Gado-Gado)
+  const othersText=Array.isArray(rec.otherIngredients)?rec.otherIngredients.join(' , ').toLowerCase():'';
+  const missing=[];
+  const seen=new Set();
+  for(const ph of TITLE_ING_PHRASES){
+    const re=new RegExp('(?:^|\\b)'+escRe(ph)+'(?:$|\\b)','g');
+    if(!re.test(scan))continue;
+    scan=scan.replace(re,' ');
+    if(seen.has(ph))continue;
+    seen.add(ph);
+    const inStock=matchedAllItems.some(it=>matchKeyword(it.n,ph)||itemMatchesOtherText(it,[ph]));
+    if(inStock)continue;
+    const inOthers=new RegExp('(?:^|\\b)'+escRe(ph)+'(?:$|\\b)').test(othersText);
+    if(inOthers)continue;
+    const lbl=ING_DISPLAY_LBL[ph]||(ph.charAt(0).toUpperCase()+ph.slice(1));
+    missing.push(lbl);
+  }
+  return missing;
+}
+
 function openRecipe(idx){
   const r=R.list[idx];
   if(!r)return;
-  const prio=Array.isArray(r.priorityIngredientsUsed)?r.priorityIngredientsUsed:[];
+  const now=Date.now();
+  const mainItems=Array.isArray(r.matchedMainItems)?r.matchedMainItems:[];
+  const extraItems=Array.isArray(r.matchedExtraItems)?r.matchedExtraItems:[];
+  const allMatched=[...mainItems,...extraItems];
+  const missingTitleIngs=getMissingRecipeIngredients(r,allMatched);
   const others=Array.isArray(r.otherIngredients)?r.otherIngredients:[];
   const steps=Array.isArray(r.steps)?r.steps:[];
+  const matchingIds=(Array.isArray(r.matchedMainIds)?r.matchedMainIds:mainItems.map(i=>i.id))
+    .filter(id=>S.items.some(it=>it.id===id));
 
-  const matchingIds=S.items
-    .filter(it=>prio.some(p=>it.n.toLowerCase().includes(p.toLowerCase())||p.toLowerCase().includes(it.n.toLowerCase())))
-    .map(it=>it.id);
+  const renderStockLi=(it,bold)=>{
+    const left=it.exp-now;
+    const cls=left<=864e5?'urg':left<=3*864e5?'soon':'';
+    const lbl=left<=864e5?'Kritis':left<=3*864e5?'Segera':'Masih lama';
+    return `<li>${bold?`<strong>${esc(it.n)}</strong>`:esc(it.n)}<span class="ing-rem ${cls}">${lbl} · ${rem(left)}</span></li>`;
+  };
 
   $('shc').innerHTML=`
   <div style="margin-bottom:14px">
@@ -1370,16 +1553,18 @@ function openRecipe(idx){
   <p style="margin:0 0 14px;font-size:14px;color:var(--text)">${esc(r.summary)}</p>
 
   <div class="recipe-sec">
-    <h3>Bahan dari Stok Anda</h3>
+    <h3>Bahan dari Stok Anda (${allMatched.length})</h3>
     <ul class="recipe-ul">
-      ${prio.map(x=>`<li><strong>${esc(x)}</strong></li>`).join('')}
+      ${mainItems.map(x=>renderStockLi(x,true)).join('')}
+      ${extraItems.map(x=>renderStockLi(x,false)).join('')}
     </ul>
   </div>
 
-  ${others.length?`
+  ${(missingTitleIngs.length||others.length)?`
   <div class="recipe-sec">
     <h3>Bahan Tambahan &amp; Bumbu</h3>
     <ul class="recipe-ul">
+      ${missingTitleIngs.map(x=>`<li><strong>${esc(x)}</strong><span class="ing-rem soon">belum di stok</span></li>`).join('')}
       ${others.map(x=>`<li>${esc(x)}</li>`).join('')}
     </ul>
   </div>`:''}
@@ -1394,7 +1579,7 @@ function openRecipe(idx){
   ${r.wasteSavingTip?`<div class="hint-box" style="margin-bottom:16px"><strong>Tips:</strong> ${esc(r.wasteSavingTip)}</div>`:''}
 
   <div class="btn-stack" style="margin-top:0">
-    ${matchingIds.length?`<button type="button" class="btn" onclick="consumeRecipeItems([${matchingIds.join(',')}])">Tandai Bahan Terpakai (${matchingIds.length})</button>`:''}
+    ${matchingIds.length?`<button type="button" class="btn" onclick="consumeRecipeItems([${matchingIds.join(',')}])">Tandai Bahan Utama Terpakai (${matchingIds.length})</button>`:''}
     <button type="button" class="btn sec" onclick="cl()">Tutup</button>
   </div>`;
   $('sh').classList.add('open');
